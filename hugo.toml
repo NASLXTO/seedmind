@@ -1,0 +1,27 @@
+baseURL = "https://seedmind.dev/"
+languageCode = "zh-cn"
+title = "SeedMind"
+
+theme = "PaperMod"
+
+
+[params]
+
+defaultTheme = "auto"
+
+ShowReadingTime = true
+
+ShowCodeCopyButtons = true
+
+ShowPostNavLinks = true
+
+
+[params.homeInfoParams]
+
+Title = "SeedMind"
+
+Content = """
+Exploring Intelligent Systems
+
+LLM · Agent · Local AI · Engineering
+"""
