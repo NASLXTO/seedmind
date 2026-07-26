@@ -5,7 +5,7 @@ draft: false
 description: "《The Little Book of Reinforcement Learning》中文翻译项目，介绍强化学习基础与应用算法。"
 summary: "从强化学习基础概念到应用算法的中文翻译与学习记录。"
 categories:
-  - 强化学习
+  - reinforcement-learning
 tags:
   - Reinforcement Learning
   - 强化学习

@@ -36,8 +36,8 @@ weight = 10
 
 [[menu.main]]
 name = "强化学习"
-identifier = "/categories/强化学习"
-pageRef = "/categories/强化学习"
+identifier = "/categories/reinforcement-learning"
+pageRef = "/categories/reinforcement-learning"
 weight = 20
 
 [[menu.main]]

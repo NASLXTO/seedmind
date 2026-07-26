@@ -4,7 +4,7 @@ date: 2026-07-26
 draft: true
 description: "《The Little Book of Reinforcement Learning》中文版翻译规范。"
 categories:
-  - 强化学习
+  - reinforcement-learning
 tags:
   - 中文翻译
   - Reinforcement Learning
