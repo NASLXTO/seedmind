@@ -1,0 +1,5 @@
+{{- with .OutputFormats.Get "Markdown" -}}
+<div class="post-markdown-link">
+  <a href="{{ .RelPermalink }}" rel="alternate" type="text/markdown">[Markdown]</a>
+</div>
+{{- end -}}

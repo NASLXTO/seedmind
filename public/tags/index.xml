@@ -6,6 +6,77 @@
     <description>Recent content in Tags on SeedMind</description>
     <generator>Hugo</generator>
     <language>zh-cn</language>
+    <lastBuildDate>Sun, 26 Jul 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MDP</title>
+      <link>http://localhost:1313/tags/mdp/</link>
+      <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/mdp/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Policy Gradient</title>
+      <link>http://localhost:1313/tags/policy-gradient/</link>
+      <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/policy-gradient/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Qwen3.6</title>
+      <link>http://localhost:1313/tags/qwen3.6/</link>
+      <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/qwen3.6/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Reinforcement Learning</title>
+      <link>http://localhost:1313/tags/reinforcement-learning/</link>
+      <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/reinforcement-learning/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>RTX 5090</title>
+      <link>http://localhost:1313/tags/rtx-5090/</link>
+      <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/rtx-5090/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>SGLang</title>
+      <link>http://localhost:1313/tags/sglang/</link>
+      <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/sglang/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>VLLM</title>
+      <link>http://localhost:1313/tags/vllm/</link>
+      <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/vllm/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>中文翻译</title>
+      <link>http://localhost:1313/tags/%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91/</link>
+      <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>强化学习</title>
+      <link>http://localhost:1313/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/</link>
+      <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>本地部署</title>
+      <link>http://localhost:1313/tags/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/</link>
+      <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/</guid>
+      <description></description>
+    </item>
   </channel>
 </rss>

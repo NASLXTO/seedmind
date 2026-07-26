@@ -1,0 +1,72 @@
+.post-markdown-link {
+  margin: 1.5rem 0;
+}
+
+.post-markdown-link a {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--tertiary);
+  border-radius: var(--radius);
+  color: var(--secondary);
+  font-size: 0.9rem;
+}
+
+.post-markdown-link a:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.chapter-nav {
+  position: fixed;
+  top: 7rem;
+  left: max(1.5rem, calc(50% - 39rem));
+  width: 15rem;
+  max-height: calc(100vh - 9rem);
+  overflow-y: auto;
+  padding-right: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.chapter-nav-title {
+  margin: 0 0 0.65rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.chapter-nav #TableOfContents ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.chapter-nav #TableOfContents ul ul {
+  margin: 0.35rem 0 0.35rem 0.85rem;
+}
+
+.chapter-nav #TableOfContents li {
+  margin: 0.25rem 0;
+}
+
+.chapter-nav #TableOfContents a {
+  color: var(--secondary);
+}
+
+.chapter-nav #TableOfContents a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.chapter-nav-mobile {
+  display: none;
+}
+
+@media (max-width: 1280px) {
+  .chapter-nav {
+    display: none;
+  }
+
+  .chapter-nav-mobile {
+    display: block;
+  }
+}

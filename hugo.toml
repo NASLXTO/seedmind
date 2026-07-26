@@ -1,8 +1,50 @@
 baseURL = "https://seedmind.dev/"
-languageCode = "zh-cn"
+locale = "zh-cn"
 title = "SeedMind"
 
 theme = "PaperMod"
+
+[mediaTypes."text/markdown"]
+suffixes = ["md"]
+
+[outputFormats.Markdown]
+mediaType = "text/markdown"
+isPlainText = true
+isHTML = false
+notAlternative = true
+
+[outputs]
+page = ["HTML", "Markdown"]
+home = ["HTML", "RSS", "JSON"]
+
+[taxonomies]
+category = "categories"
+tag = "tags"
+
+[markup.goldmark.extensions.passthrough]
+enable = true
+
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['$$', '$$'], ['\\[', '\\]']]
+inline = [['$', '$'], ['\\(', '\\)']]
+
+[[menu.main]]
+name = "LLM 部署"
+identifier = "/categories/llm-deployment"
+pageRef = "/categories/llm-deployment"
+weight = 10
+
+[[menu.main]]
+name = "强化学习"
+identifier = "/categories/reinforcement-learning"
+pageRef = "/categories/reinforcement-learning"
+weight = 20
+
+[[menu.main]]
+name = "关于"
+identifier = "/about"
+pageRef = "/about"
+weight = 90
 
 
 [params]
