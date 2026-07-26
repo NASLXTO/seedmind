@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>《The Little Book of Reinforcement Learning》中文版 | SeedMind</title>
+<meta name="keywords" content="Reinforcement Learning, 强化学习, 中文翻译, MDP, Policy Gradient">
+<meta name="description" content="《The Little Book of Reinforcement Learning》中文翻译项目，介绍强化学习基础与应用算法。">
+<meta name="author" content="">
+<link rel="canonical" href="http://localhost:1313/posts/the-little-book-of-reinforcement-learning/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.da7dbd0ce4e94e16068b6ec504838ce88c8d03f01bfb30c2e19b23722288c10b.css" integrity="sha256-2n29DOTpThYGi27FBIOM6IyNA/Ab&#43;zDC4ZsjciKIwQs=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/the-little-book-of-reinforcement-learning/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true
+    }
+  };
+</script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="SeedMind (Alt + H)">SeedMind</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/categories/llm-deployment/" title="LLM 部署">
+                    <span>LLM 部署</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/categories/reinforcement-learning/" title="强化学习">
+                    <span>强化学习</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="关于">
+                    <span>关于</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+<aside class="chapter-nav" aria-label="章节导航">
+  <p class="chapter-nav-title">章节导航</p><nav id="TableOfContents">
+  <ul>
+    <li><a href="#原书信息">原书信息</a></li>
+    <li><a href="#翻译说明">翻译说明</a></li>
+    <li><a href="#目录">目录</a></li>
+    <li><a href="#前言">前言</a></li>
+  </ul>
+
+  <ul>
+    <li><a href="#第-1-章什么是强化学习">第 1 章：什么是强化学习？</a>
+      <ul>
+        <li><a href="#11-为什么强化学习不同">1.1 为什么强化学习不同？</a></li>
+        <li><a href="#12-交互循环">1.2 交互循环</a></li>
+        <li><a href="#13-观测与马尔可夫性质">1.3 观测与马尔可夫性质</a></li>
+        <li><a href="#14-训练循环">1.4 训练循环</a></li>
+        <li><a href="#15-强化学习的主要挑战">1.5 强化学习的主要挑战</a></li>
+      </ul>
+    </li>
+    <li><a href="#第-2-章强化学习是如何完成的">第 2 章：强化学习是如何完成的？</a>
+      <ul>
+        <li><a href="#21-学习策略">2.1 学习策略</a></li>
+        <li><a href="#22-学习模型">2.2 学习模型</a></li>
+        <li><a href="#23-学习价值">2.3 学习价值</a></li>
+        <li><a href="#24-常见组合">2.4 常见组合</a></li>
+        <li><a href="#25-一个示例">2.5 一个示例</a></li>
+      </ul>
+    </li>
+  </ul>
+
+  <ul>
+    <li><a href="#第-3-章价值函数">第 3 章：价值函数</a>
+      <ul>
+        <li><a href="#31-全局视角">3.1 全局视角</a></li>
+        <li><a href="#32-动态规划">3.2 动态规划</a></li>
+        <li><a href="#33-monte-carlo-方法">3.3 Monte Carlo 方法</a></li>
+        <li><a href="#34-sarsa">3.4 SARSA</a></li>
+        <li><a href="#35-q-learning">3.5 Q-learning</a></li>
+        <li><a href="#36-sarsa-与-q-learning">3.6 SARSA 与 Q-learning</a></li>
+        <li><a href="#37-mc-与-td-之间">3.7 MC 与 TD 之间</a></li>
+        <li><a href="#38-神经网络">3.8 神经网络</a></li>
+      </ul>
+    </li>
+    <li><a href="#第-4-章策略优化方法">第 4 章：策略优化方法</a>
+      <ul>
+        <li><a href="#41-设定">4.1 设定</a></li>
+        <li><a href="#42-策略梯度方法">4.2 策略梯度方法</a></li>
+        <li><a href="#43-信任域方法">4.3 信任域方法</a></li>
+      </ul>
+    </li>
+  </ul>
+
+  <ul>
+    <li><a href="#第-5-章强化学习--llm">第 5 章：强化学习 × LLM</a>
+      <ul>
+        <li><a href="#51-设定">5.1 设定</a></li>
+        <li><a href="#52-从-ppo-到-grpo">5.2 从 PPO 到 GRPO</a></li>
+        <li><a href="#53-超越-grpo">5.3 超越 GRPO</a></li>
+        <li><a href="#54-强化学习基础设施">5.4 强化学习基础设施</a></li>
+        <li><a href="#55-模糊-sft-与-rl-的界限">5.5 模糊 SFT 与 RL 的界限</a></li>
+      </ul>
+    </li>
+    <li><a href="#第-6-章alphago-zero">第 6 章：AlphaGo Zero</a>
+      <ul>
+        <li><a href="#61-主要思想">6.1 主要思想</a></li>
+        <li><a href="#62-改进">6.2 改进</a></li>
+        <li><a href="#63-评估">6.3 评估</a></li>
+        <li><a href="#64-自我对弈">6.4 自我对弈</a></li>
+        <li><a href="#65-讨论">6.5 讨论</a></li>
+      </ul>
+    </li>
+    <li><a href="#总结">总结</a>
+      <ul>
+        <li><a href="#本书概览">本书概览</a></li>
+        <li><a href="#反复出现的模式">反复出现的模式</a></li>
+        <li><a href="#本书未涵盖的内容">本书未涵盖的内容</a></li>
+        <li><a href="#深入学习">深入学习</a></li>
+      </ul>
+    </li>
+    <li><a href="#相关材料">相关材料</a></li>
+  </ul>
+</nav>
+</aside>
+
+<article class="post-single reinforcement-learning-book">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      《The Little Book of Reinforcement Learning》中文版
+      <span class="entry-hint" title="Draft">
+        <svg xmlns="http://www.w3.org/2000/svg" height="35" viewBox="0 -960 960 960" fill="currentColor">
+          <path d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
+        </svg>
+      </span>
+    </h1>
+    <div class="post-description">《The Little Book of Reinforcement Learning》中文翻译项目，介绍强化学习基础与应用算法。</div>
+    <div class="post-meta">
+
+<span title='2026-07-26 00:00:00 +0000 UTC'>July 26, 2026</span>&nbsp;·&nbsp;<span>16 min</span>
+
+</div>
+  </header> 
+  <div class="chapter-nav-mobile"><details class="toc"  open>
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
+
+    <div class="inner"><ul><ul>
+            <li>
+                <a href="#%e5%8e%9f%e4%b9%a6%e4%bf%a1%e6%81%af" aria-label="原书信息">原书信息</a></li>
+            <li>
+                <a href="#%e7%bf%bb%e8%af%91%e8%af%b4%e6%98%8e" aria-label="翻译说明">翻译说明</a></li>
+            <li>
+                <a href="#%e7%9b%ae%e5%bd%95" aria-label="目录">目录</a></li>
+            <li>
+                <a href="#%e5%89%8d%e8%a8%80" aria-label="前言">前言</a></li></ul>
+                
+            <li>
+                <a href="#%e7%ac%ac%e4%b8%80%e9%83%a8%e5%88%86%e5%9f%ba%e7%a1%80" aria-label="第一部分：基础">第一部分：基础</a><ul>
+                    
+            <li>
+                <a href="#%e7%ac%ac-1-%e7%ab%a0%e4%bb%80%e4%b9%88%e6%98%af%e5%bc%ba%e5%8c%96%e5%ad%a6%e4%b9%a0" aria-label="第 1 章：什么是强化学习？">第 1 章：什么是强化学习？</a><ul>
+                    
+            <li>
+                <a href="#11-%e4%b8%ba%e4%bb%80%e4%b9%88%e5%bc%ba%e5%8c%96%e5%ad%a6%e4%b9%a0%e4%b8%8d%e5%90%8c" aria-label="1.1 为什么强化学习不同？">1.1 为什么强化学习不同？</a></li>
+            <li>
+                <a href="#12-%e4%ba%a4%e4%ba%92%e5%be%aa%e7%8e%af" aria-label="1.2 交互循环">1.2 交互循环</a></li>
+            <li>
+                <a href="#13-%e8%a7%82%e6%b5%8b%e4%b8%8e%e9%a9%ac%e5%b0%94%e5%8f%af%e5%a4%ab%e6%80%a7%e8%b4%a8" aria-label="1.3 观测与马尔可夫性质">1.3 观测与马尔可夫性质</a></li>
+            <li>
+                <a href="#14-%e8%ae%ad%e7%bb%83%e5%be%aa%e7%8e%af" aria-label="1.4 训练循环">1.4 训练循环</a></li>
+            <li>
+                <a href="#15-%e5%bc%ba%e5%8c%96%e5%ad%a6%e4%b9%a0%e7%9a%84%e4%b8%bb%e8%a6%81%e6%8c%91%e6%88%98" aria-label="1.5 强化学习的主要挑战">1.5 强化学习的主要挑战</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e7%ac%ac-2-%e7%ab%a0%e5%bc%ba%e5%8c%96%e5%ad%a6%e4%b9%a0%e6%98%af%e5%a6%82%e4%bd%95%e5%ae%8c%e6%88%90%e7%9a%84" aria-label="第 2 章：强化学习是如何完成的？">第 2 章：强化学习是如何完成的？</a><ul>
+                    
+            <li>
+                <a href="#21-%e5%ad%a6%e4%b9%a0%e7%ad%96%e7%95%a5" aria-label="2.1 学习策略">2.1 学习策略</a></li>
+            <li>
+                <a href="#22-%e5%ad%a6%e4%b9%a0%e6%a8%a1%e5%9e%8b" aria-label="2.2 学习模型">2.2 学习模型</a></li>
+            <li>
+                <a href="#23-%e5%ad%a6%e4%b9%a0%e4%bb%b7%e5%80%bc" aria-label="2.3 学习价值">2.3 学习价值</a></li>
+            <li>
+                <a href="#24-%e5%b8%b8%e8%a7%81%e7%bb%84%e5%90%88" aria-label="2.4 常见组合">2.4 常见组合</a></li>
+            <li>
+                <a href="#25-%e4%b8%80%e4%b8%aa%e7%a4%ba%e4%be%8b" aria-label="2.5 一个示例">2.5 一个示例</a></li></ul>
+            </li></ul>
+            </li>
+            <li>
+                <a href="#%e7%ac%ac%e4%ba%8c%e9%83%a8%e5%88%86%e6%b7%b1%e5%85%a5%e7%90%86%e8%a7%a3" aria-label="第二部分：深入理解">第二部分：深入理解</a><ul>
+                    
+            <li>
+                <a href="#%e7%ac%ac-3-%e7%ab%a0%e4%bb%b7%e5%80%bc%e5%87%bd%e6%95%b0" aria-label="第 3 章：价值函数">第 3 章：价值函数</a><ul>
+                    
+            <li>
+                <a href="#31-%e5%85%a8%e5%b1%80%e8%a7%86%e8%a7%92" aria-label="3.1 全局视角">3.1 全局视角</a></li>
+            <li>
+                <a href="#32-%e5%8a%a8%e6%80%81%e8%a7%84%e5%88%92" aria-label="3.2 动态规划">3.2 动态规划</a></li>
+            <li>
+                <a href="#33-monte-carlo-%e6%96%b9%e6%b3%95" aria-label="3.3 Monte Carlo 方法">3.3 Monte Carlo 方法</a></li>
+            <li>
+                <a href="#34-sarsa" aria-label="3.4 SARSA">3.4 SARSA</a></li>
+            <li>
+                <a href="#35-q-learning" aria-label="3.5 Q-learning">3.5 Q-learning</a></li>
+            <li>
+                <a href="#36-sarsa-%e4%b8%8e-q-learning" aria-label="3.6 SARSA 与 Q-learning">3.6 SARSA 与 Q-learning</a></li>
+            <li>
+                <a href="#37-mc-%e4%b8%8e-td-%e4%b9%8b%e9%97%b4" aria-label="3.7 MC 与 TD 之间">3.7 MC 与 TD 之间</a></li>
+            <li>
+                <a href="#38-%e7%a5%9e%e7%bb%8f%e7%bd%91%e7%bb%9c" aria-label="3.8 神经网络">3.8 神经网络</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e7%ac%ac-4-%e7%ab%a0%e7%ad%96%e7%95%a5%e4%bc%98%e5%8c%96%e6%96%b9%e6%b3%95" aria-label="第 4 章：策略优化方法">第 4 章：策略优化方法</a><ul>
+                    
+            <li>
+                <a href="#41-%e8%ae%be%e5%ae%9a" aria-label="4.1 设定">4.1 设定</a></li>
+            <li>
+                <a href="#42-%e7%ad%96%e7%95%a5%e6%a2%af%e5%ba%a6%e6%96%b9%e6%b3%95" aria-label="4.2 策略梯度方法">4.2 策略梯度方法</a><ul>
+                    
+            <li>
+                <a href="#421-%e7%ad%96%e7%95%a5%e6%a2%af%e5%ba%a6%e5%ae%9a%e7%90%86%e5%bc%b1%e5%bd%a2%e5%bc%8f-spg" aria-label="4.2.1 策略梯度定理（弱形式）— SPG">4.2.1 策略梯度定理（弱形式）— SPG</a></li>
+            <li>
+                <a href="#422-%e7%ad%96%e7%95%a5%e6%a2%af%e5%ba%a6%e5%ae%9a%e7%90%86reward-to-go-%e5%bd%a2%e5%bc%8f-reinforce" aria-label="4.2.2 策略梯度定理（reward-to-go 形式）— REINFORCE">4.2.2 策略梯度定理（reward-to-go 形式）— REINFORCE</a></li>
+            <li>
+                <a href="#423-baseline-%e5%87%8f%e6%b3%95--vpg" aria-label="4.2.3 Baseline 减法 — VPG">4.2.3 Baseline 减法 — VPG</a></li>
+            <li>
+                <a href="#424-%e5%b9%bf%e4%b9%89%e4%bc%98%e5%8a%bf%e4%bc%b0%e8%ae%a1" aria-label="4.2.4 广义优势估计">4.2.4 广义优势估计</a></li>
+            <li>
+                <a href="#425-spg-%e4%b8%8e-reinforce-%e4%b8%8e-vpg" aria-label="4.2.5 SPG 与 REINFORCE 与 VPG">4.2.5 SPG 与 REINFORCE 与 VPG</a></li></ul>
+            </li>
+            <li>
+                <a href="#43-%e4%bf%a1%e4%bb%bb%e5%9f%9f%e6%96%b9%e6%b3%95" aria-label="4.3 信任域方法">4.3 信任域方法</a><ul>
+                    
+            <li>
+                <a href="#431-%e6%80%a7%e8%83%bd%e5%b7%ae%e5%88%86%e5%bc%95%e7%90%86" aria-label="4.3.1 性能差分引理">4.3.1 性能差分引理</a></li>
+            <li>
+                <a href="#432-ppo" aria-label="4.3.2 PPO">4.3.2 PPO</a></li>
+            <li>
+                <a href="#433-vpg-%e4%b8%8e-ppo" aria-label="4.3.3 VPG 与 PPO">4.3.3 VPG 与 PPO</a></li></ul>
+            </li></ul>
+            </li></ul>
+            </li>
+            <li>
+                <a href="#%e7%ac%ac%e4%b8%89%e9%83%a8%e5%88%86%e5%a4%a7%e8%a7%84%e6%a8%a1%e5%bc%ba%e5%8c%96%e5%ad%a6%e4%b9%a0" aria-label="第三部分：大规模强化学习">第三部分：大规模强化学习</a><ul>
+                    
+            <li>
+                <a href="#%e7%ac%ac-5-%e7%ab%a0%e5%bc%ba%e5%8c%96%e5%ad%a6%e4%b9%a0--llm" aria-label="第 5 章：强化学习 × LLM">第 5 章：强化学习 × LLM</a><ul>
+                    
+            <li>
+                <a href="#51-%e8%ae%be%e5%ae%9a" aria-label="5.1 设定">5.1 设定</a></li>
+            <li>
+                <a href="#52-%e4%bb%8e-ppo-%e5%88%b0-grpo" aria-label="5.2 从 PPO 到 GRPO">5.2 从 PPO 到 GRPO</a></li>
+            <li>
+                <a href="#53-%e8%b6%85%e8%b6%8a-grpo" aria-label="5.3 超越 GRPO">5.3 超越 GRPO</a></li>
+            <li>
+                <a href="#54-%e5%bc%ba%e5%8c%96%e5%ad%a6%e4%b9%a0%e5%9f%ba%e7%a1%80%e8%ae%be%e6%96%bd" aria-label="5.4 强化学习基础设施">5.4 强化学习基础设施</a></li>
+            <li>
+                <a href="#55-%e6%a8%a1%e7%b3%8a-sft-%e4%b8%8e-rl-%e7%9a%84%e7%95%8c%e9%99%90" aria-label="5.5 模糊 SFT 与 RL 的界限">5.5 模糊 SFT 与 RL 的界限</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e7%ac%ac-6-%e7%ab%a0alphago-zero" aria-label="第 6 章：AlphaGo Zero">第 6 章：AlphaGo Zero</a><ul>
+                    
+            <li>
+                <a href="#61-%e4%b8%bb%e8%a6%81%e6%80%9d%e6%83%b3" aria-label="6.1 主要思想">6.1 主要思想</a></li>
+            <li>
+                <a href="#62-%e6%94%b9%e8%bf%9b" aria-label="6.2 改进">6.2 改进</a></li>
+            <li>
+                <a href="#63-%e8%af%84%e4%bc%b0" aria-label="6.3 评估">6.3 评估</a></li>
+            <li>
+                <a href="#64-%e8%87%aa%e6%88%91%e5%af%b9%e5%bc%88" aria-label="6.4 自我对弈">6.4 自我对弈</a></li>
+            <li>
+                <a href="#65-%e8%ae%a8%e8%ae%ba" aria-label="6.5 讨论">6.5 讨论</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e6%80%bb%e7%bb%93" aria-label="总结">总结</a><ul>
+                    
+            <li>
+                <a href="#%e6%9c%ac%e4%b9%a6%e6%a6%82%e8%a7%88" aria-label="本书概览">本书概览</a></li>
+            <li>
+                <a href="#%e5%8f%8d%e5%a4%8d%e5%87%ba%e7%8e%b0%e7%9a%84%e6%a8%a1%e5%bc%8f" aria-label="反复出现的模式">反复出现的模式</a></li>
+            <li>
+                <a href="#%e6%9c%ac%e4%b9%a6%e6%9c%aa%e6%b6%b5%e7%9b%96%e7%9a%84%e5%86%85%e5%ae%b9" aria-label="本书未涵盖的内容">本书未涵盖的内容</a></li>
+            <li>
+                <a href="#%e6%b7%b1%e5%85%a5%e5%ad%a6%e4%b9%a0" aria-label="深入学习">深入学习</a></li></ul>
+            </li>
+            <li>
+                <a href="#%e7%9b%b8%e5%85%b3%e6%9d%90%e6%96%99" aria-label="相关材料">相关材料</a>
+            </li>
+        </ul>
+        </li>
+        </ul>
+    </div>
+</details>
+
+  </div>
+  <div class="post-content md-content"><h2 id="原书信息">原书信息<a hidden class="anchor" aria-hidden="true" href="#原书信息">#</a></h2>
+<ul>
+<li>原书名称：The Little Book of Reinforcement Learning</li>
+<li>作者：Alexandre Torres–Leguet</li>
+<li>原书仓库：<a href="https://github.com/alxndrTL/little-book-rl/">https://github.com/alxndrTL/little-book-rl/</a></li>
+<li>当前版本：V1（June 2026）</li>
+<li>原书许可证：CC BY-SA 4.0（以原仓库 README 的标注为准）</li>
+</ul>
+<h2 id="翻译说明">翻译说明<a hidden class="anchor" aria-hidden="true" href="#翻译说明">#</a></h2>
+<p>本项目尽量保留原书的章节结构、数学公式、图片编号和技术含义，并按照中文技术读者的阅读习惯进行表达。</p>
+<p>本文使用 DeepSeek V4 Pro 翻译。</p>
+<p>术语和翻译约定见：<a href="/translation-guide/">翻译规范</a>。</p>
+<h2 id="目录">目录<a hidden class="anchor" aria-hidden="true" href="#目录">#</a></h2>
+<ul>
+<li>第一部分：基础
+<ul>
+<li>第 1 章：什么是强化学习？</li>
+<li>第 2 章：强化学习是如何完成的？</li>
+<li>实践说明</li>
+</ul>
+</li>
+<li>第二部分：深入理解
+<ul>
+<li>第 3 章：价值函数</li>
+<li>第 4 章：策略优化方法</li>
+</ul>
+</li>
+<li>第三部分：大规模强化学习
+<ul>
+<li>第 5 章：强化学习 × LLM</li>
+<li>第 6 章：AlphaGo Zero</li>
+</ul>
+</li>
+</ul>
+<h2 id="前言">前言<a hidden class="anchor" aria-hidden="true" href="#前言">#</a></h2>
+<p>强化学习与监督学习截然不同。它很难掌握，即使经验丰富的实践者也可能觉得实现困难；但当它奏效时，呈现出的效果又十分优美。</p>
+<p>本书希望解释其中的原因，同时提供足够的背景知识，帮助读者理解强化学习如今如何、又为何会被应用。</p>
+<p>本书不追求面面俱到，而是力求简洁、易读。因此，它沿用了《The Little Book of Deep Learning》[Fleuret 2023] 的形式；不过叙述语气更接近一篇围绕单一主线展开的博客文章。全书结构大体遵循 Sutton 与 Barto 的《Reinforcement Learning: An Introduction》[Sutton et al. 2018]，后者至今仍是这一领域的经典参考。</p>
+<p>本书是在作者 2020 年课程系列的基础上重写并扩展而成；相关课程可在 <a href="https://youtube.com/@alexandretl/courses">https://youtube.com/@alexandretl/courses</a> 获取。</p>
+<h1 id="第一部分基础">第一部分：基础<a hidden class="anchor" aria-hidden="true" href="#第一部分基础">#</a></h1>
+<h2 id="第-1-章什么是强化学习">第 1 章：什么是强化学习？<a hidden class="anchor" aria-hidden="true" href="#第-1-章什么是强化学习">#</a></h2>
+<h3 id="11-为什么强化学习不同">1.1 为什么强化学习不同？<a hidden class="anchor" aria-hidden="true" href="#11-为什么强化学习不同">#</a></h3>
+<p>强化学习（Reinforcement Learning，RL）研究的是通过试错学习如何行动的智能体：它们与环境交互，获得奖励，并据此调整自身行为。</p>
+<p>但训练一个 CNN 对 CIFAR-10 数据集中的图像进行分类，难道不也是一个决策问题吗？模型在训练期间学习决定如何给定图像分类，而学习信号会告诉它做得怎样。</p>
+<p>这与模型学习玩 Breakout（打砖块）有什么不同？后者同样会根据游戏得分更新权重。</p>
+<p>两种情形中的训练目标都是优化某个指标，那么差别究竟在哪里？</p>
+<p>对图像分类而言，模型接收到的信号是该图像的真实标签。这个信号是一个直接目标：它准确告诉模型，输出本应是什么。针对该信号进行优化，就足以让模型学会正确分类图像。</p>
+<p>但当智能体在 Breakout 中走出一步时，它接收到的信号是游戏得分。这个分数并不只取决于刚刚采取的动作：一个好的动作可能立即带来较差的得分，反过来，一个不好的动作也可能立即带来较好的得分。因此，奖励并非直接目标，因为它不会告诉智能体本应采取哪个动作。这正是强化学习的核心难点，通常称为<strong>信用分配问题</strong>：智能体必须弄清，自己过去的哪些动作应当因最终观察到的奖励而受到褒奖或归责。</p>
+<blockquote>
+<p>一个强化学习问题包含与环境交互的智能体：智能体采取动作，并因此获得奖励。</p>
+<p>强化学习算法提供一套依据奖励更新智能体的规则，使其未来表现得更好。为此，它试图解决信用分配问题：判断哪些动作导致了正向或负向奖励，并相应地强化或抑制这些动作。</p>
+</blockquote>
+<h3 id="12-交互循环">1.2 交互循环<a hidden class="anchor" aria-hidden="true" href="#12-交互循环">#</a></h3>
+<p>如前所述，智能体与环境之间的交互是强化学习的核心，值得精确定义。</p>
+<p>在每一个时间步 $t$，智能体观察环境的当前情形，称为<strong>状态</strong>，记作 $S_t$。基于该状态，它选择一个动作 $A_t$。</p>
+<p>动作被执行后，环境作出响应：转移到新状态 $S_{t+1}$，并返回奖励 $R_{t+1}$，用以表明智能体当前表现的好坏。</p>
+<p><strong>图 1.1：强化学习交互循环，改编自 Sutton 与 Barto [Sutton et al. 2018]。</strong></p>
+<p>智能体会反复与环境交互，产生一个称为<strong>轨迹</strong>的序列：</p>
+$$
+S_0, A_0, R_1, S_1, A_1, R_2, S_2, A_2, R_3, \ldots
+$$<p>当轨迹到达终止状态时，它也被称为一个<strong>回合</strong>。在游戏中，一个回合可以对应完整的一局；在机器人任务中，可以对应一次试验。对于持续型任务，交互可能没有明确的结束点。</p>
+<blockquote>
+<p><strong>状态 $S_t$</strong>：智能体对当前情形所知的信息。</p>
+<p><strong>动作 $A_t$</strong>：智能体决定执行的操作。</p>
+<p><strong>奖励 $R_{t+1}$</strong>：在状态 $S_t$ 下执行动作 $A_t$ 后收到的反馈信号。</p>
+</blockquote>
+<p>这些定义是抽象的。比如，奖励可以在绝大多数时间为 0，只在回合结束时给出。下面是一些例子。</p>
+<p><strong>Breakout</strong></p>
+<ul>
+<li>状态：当前游戏画面，或从中提取的特征（球的位置、挡板的位置、砖块布局）。</li>
+<li>动作：向左移动、向右移动或保持不动。</li>
+<li>奖励：击中砖块或获胜时得到正奖励；丢球时得到负奖励。</li>
+</ul>
+<p><strong>平衡小车</strong></p>
+<ul>
+<li>状态：小车位置、小车速度、杆的角度和杆的角速度。</li>
+<li>动作：向左或向右推动小车。</li>
+<li>奖励：杆每保持平衡一个时间步，获得 $+1$。</li>
+</ul>
+<p><strong>机器人导航</strong></p>
+<ul>
+<li>状态：机器人位置、与障碍物的距离以及目标方向。</li>
+<li>动作：前进、左转、右转或停止。</li>
+<li>奖励：到达目标时给正奖励；发生碰撞时给负奖励；耗时过长时施加较小惩罚。</li>
+</ul>
+<p><strong>推荐系统</strong></p>
+<ul>
+<li>状态：关于当前用户的信息，例如历史点击、观看记录或偏好。</li>
+<li>动作：从大量候选中推荐一项内容。</li>
+<li>奖励：用户点击、观看或购买时给正奖励；否则给很少或不给奖励。</li>
+</ul>
+<h3 id="13-观测与马尔可夫性质">1.3 观测与马尔可夫性质<a hidden class="anchor" aria-hidden="true" href="#13-观测与马尔可夫性质">#</a></h3>
+<p>交互循环的定义具有普适性：它并未限制我们可以考虑哪些环境。为了让问题可处理，通常还会对环境作出一个额外假设：<strong>马尔可夫性质</strong>。</p>
+<p>该性质指出，当前状态 $S_t$ 包含预测环境演化所需的全部信息。换言之，不需要来自过去的额外信息，例如更早的状态，就能预测接下来会发生什么。由于状态完整描述了环境，智能体拥有对未来作出判断、并据此选择动作所需的全部信息。</p>
+<p>需要强调的是，马尔可夫性质并不意味着未来由 $S_t$ 唯一确定。下一个状态和奖励仍可能是随机的；它只说明，无论随机性为何，都只依赖于 $S_t$，而不依赖完整历史。</p>
+<p>环境是否满足马尔可夫性，取决于我们如何定义状态。以 Breakout 为例，单帧画面不足以判断球正朝哪个方向运动，而再叠加若干过去帧就足够了。仅用单帧会违反马尔可夫性质，因为为了预测未来，不应当还需要补充过去的信息。</p>
+<p><strong>图 1.2：球正朝哪个方向运动？</strong></p>
+<p>常见修正方法是改变状态定义：不再只使用单帧，而是使用最近 4 帧组成的堆叠。它们共同提供了球速度的信息，从而提供对其未来轨迹的判断依据。事实上，只要将足够多的历史纳入状态，总能让一个环境满足马尔可夫性，尽管这未必在计算上可行。</p>
+<p>因此，有时会区分“状态”与“观测”：“状态”指环境真实且完整的描述；“观测”指智能体能够访问到的状态的一部分。不过，实践中常把“观测”也称为“状态”，因为我们通常假定按当前定义的环境满足马尔可夫性。</p>
+<p>由状态集合 $\mathcal{S}$、动作集合 $\mathcal{A}$、转移函数 $p(s' \mid s, a)$ 以及奖励函数 $r(s, a)$ 构成、用于刻画环境动力学的框架，正式称为<strong>马尔可夫决策过程</strong>（Markov Decision Process，MDP）。它是大多数强化学习问题所依托的数学对象。</p>
+<p>这个假设对智能体有直接影响。既然 $S_t$ 已包含预测未来所需的全部信息，最优决策规则只需依赖 $S_t$。该规则称为<strong>策略</strong>：$\pi(A_t \mid S_t)$。强化学习算法最终要学习的正是策略。</p>
+<h3 id="14-训练循环">1.4 训练循环<a hidden class="anchor" aria-hidden="true" href="#14-训练循环">#</a></h3>
+<p>交互循环解释了智能体如何与环境交互并生成经验；训练循环解释了智能体如何从这些经验中改进。</p>
+<p>一个典型训练循环如下：</p>
+<ol>
+<li>智能体与环境交互；</li>
+<li>收集状态、动作和奖励；</li>
+<li>使用这些经验更新策略；</li>
+<li>使用新策略再次交互。</li>
+</ol>
+<p>因此，强化学习通常在两个阶段之间交替：</p>
+$$
+\text{收集经验} \quad \longleftrightarrow \quad \text{更新智能体}
+$$<p>更新后会得到改进的策略。视具体方法而定，更新步骤可能尝试：</p>
+<ul>
+<li>提高导致良好结果的动作的概率；</li>
+<li>估计某个状态或动作的好坏；</li>
+<li>学习环境模型，以便更准确地预测环境；</li>
+<li>或将上述思想结合起来。</li>
+</ul>
+<p>表面上看，这仍是在一批数据上更新模型，并在循环中持续进行，直到模型表现令人满意。那么它与监督学习的整体图景是否相同？在某种意义上是的；但强化学习有一个关键点，使它微妙得多：智能体收集到的数据取决于其当前执行的策略。</p>
+<p>策略变化时，数据分布也随之变化。一次糟糕的更新可能使智能体访问完全不同的状态，收集更差的经验并获得更少的奖励，最终导致学习崩溃。</p>
+<p><strong>图 1.3：与强化学习（右）相比，监督学习（左）的损失景观更容易导航。</strong></p>
+<p>在监督学习中，数据分布是固定的。一次糟糕更新可能损害性能，但模型仍从同一数据集学习，且拟合目标不依赖模型自身的预测。</p>
+<blockquote>
+<p><strong>交互循环</strong>：智能体和环境如何共同产生经验。</p>
+<p><strong>训练循环</strong>：如何利用这些经验改进智能体。</p>
+</blockquote>
+<h3 id="15-强化学习的主要挑战">1.5 强化学习的主要挑战<a hidden class="anchor" aria-hidden="true" href="#15-强化学习的主要挑战">#</a></h3>
+<p><strong>信用分配问题。</strong> 在时间步 100 获得的奖励未必由时间步 99 的动作导致；它可能取决于更早的动作，例如时间步 50。因而很难判断究竟应强化哪些动作。</p>
+<p><strong>优化不稳定性。</strong> 强化学习中，智能体会生成自己的训练数据。策略改变时，数据分布也会改变，使训练高度不稳定：一次不良更新可能导致智能体收集更差的轨迹，进而使后续学习更困难。这也是许多流行算法，如信赖域策略优化（TRPO）或近端策略优化（PPO），都强调谨慎更新策略的原因。</p>
+<p><strong>奖励函数。</strong> 为新问题设计良好的奖励函数，往往是应用强化学习最困难的部分之一。若奖励过于稀疏，例如只在回合结束时给出，随机初始化的智能体可能永远得不到有用信号。若奖励过于稠密或定义不当，智能体又可能通过并未真正完成预期任务的方式最大化奖励；这种现象称为<strong>奖励黑客</strong>（reward hacking）。</p>
+<p><strong>探索—利用困境。</strong> 智能体必须在两者之间选择：利用已经看起来有希望的动作，或探索可能带来更优结果的新动作。这个权衡很困难，因为探索短期内可能代价高昂，却又是发现好策略的必要条件。训练时，我们既需要足够的探索来发现好策略，也需要足够的利用来获得学习信号；评估时，则希望最大化利用，以取得最佳表现。</p>
+<h2 id="第-2-章强化学习是如何完成的">第 2 章：强化学习是如何完成的？<a hidden class="anchor" aria-hidden="true" href="#第-2-章强化学习是如何完成的">#</a></h2>
+<p>本章关注强化学习算法的分类。我们将看到，它们的差异在于训练循环中试图学习的对象不同。</p>
+<h3 id="21-学习策略">2.1 学习策略<a hidden class="anchor" aria-hidden="true" href="#21-学习策略">#</a></h3>
+<p>强化学习算法可以直接学习的对象之一是策略本身，通常记为 $\pi$。这类方法直接学习应当采取哪个动作，通常称为<strong>基于策略的方法</strong>或<strong>策略优化</strong>。</p>
+<blockquote>
+<p>给定上一批经验，更新策略，使其更倾向于选择能够带来更高奖励的动作。</p>
+</blockquote>
+<p>如果不直接学习策略，就需要从另一个被学习的对象中推导策略。该对象通常包含对环境未来的某种预测：处于某个状态时，查询这个对象可得到关于不同可能未来的信息，从而选择最优动作。策略是在需要时即时推导出来的，而非被显式学习。</p>
+<h3 id="22-学习模型">2.2 学习模型<a hidden class="anchor" aria-hidden="true" href="#22-学习模型">#</a></h3>
+<p>该对象的一种形式是环境模型。这个模型被训练为：根据当前状态和动作，预测环境如何演化，通常包括下一个状态和奖励，这依赖于马尔可夫性质。此类方法称为<strong>基于模型的方法</strong>。这里的直接目标不是最大化奖励，而是更好地预测环境。</p>
+<blockquote>
+<p>给定上一批经验，更新环境模型，使其能更准确地预测未来。</p>
+</blockquote>
+<p>学得模型后，就可以利用它推导或改进策略。相对地，<strong>无模型方法</strong>不会显式学习环境模型。当然，这些算法可能隐式捕捉环境的某种模型，但它们不学习可用于模拟或预测未来状态和奖励的显式预测模型。</p>
+<h3 id="23-学习价值">2.3 学习价值<a hidden class="anchor" aria-hidden="true" href="#23-学习价值">#</a></h3>
+<p>该对象的另一种形式是价值函数，通常记为 $V$ 或 $Q$。这类函数的目标是估计一个状态有多好，或者在给定状态下采取给定动作有多好；估计依据是未来预期获得的奖励。</p>
+<blockquote>
+<p>给定上一批经验，更新价值函数，使其能更准确地估计状态和动作的价值。</p>
+</blockquote>
+<h3 id="24-常见组合">2.4 常见组合<a hidden class="anchor" aria-hidden="true" href="#24-常见组合">#</a></h3>
+<p>这些对象性质不同，各自尝试预测环境的不同方面。一个强化学习算法可以同时学习其中多个对象；遇到新算法时，首先弄清它学习什么，往往是一个很有用的习惯。</p>
+<p>与其枚举所有组合，不如关注实践中最常见的模式。</p>
+<p><strong>基于价值、无模型的方法。</strong> 这类方法不学习环境模型，而是学习价值函数，最常见的是动作价值函数 $Q(s, a)$，用以估计在状态 $s$ 下采取动作 $a$ 的好坏。随后通过选择估计价值最高的动作，即时、隐式地导出策略。</p>
+<p>示例：Deep Q-Network（DQN）。</p>
+<p><strong>基于策略、无模型的方法。</strong> 这类方法也不学习显式环境模型，但不同于基于价值的方法，它们直接学习策略。目标是直接提高过去带来较高奖励的动作的概率。</p>
+<p>示例：REINFORCE、组相对策略优化（Group Relative Policy Optimization，GRPO）。</p>
+<p><strong>Actor-Critic、无模型的方法。</strong> Actor-Critic 方法结合了前两种思想：它们学习一个称为 Actor 的策略，以及一个称为 Critic 的价值函数。Actor 负责选择动作；Critic 评估状态或动作的好坏，并帮助引导、稳定 Actor 的学习。这种组合在现代强化学习中极为常见，因为它通常能在性能和稳定性之间取得较好的折中。</p>
+<p>示例：信赖域策略优化（TRPO）、近端策略优化（PPO）。</p>
+<p><strong>基于模型的方法。</strong> 基于模型的方法学习环境模型，或直接获得一个环境模型。该模型预测动作执行后环境如何演化。它的主要优势是允许<strong>规划</strong>：智能体不必立刻行动，而可以利用模型设想各种可能的未来，更谨慎地选择动作。</p>
+<p>示例：概率集成与轨迹采样（PETS）、AlphaGo Zero。</p>
+<p><strong>混合方法。</strong> 有些算法同时结合上述多种思想，例如同时学习策略、价值函数和环境模型。</p>
+<p>示例：MuZero、Dreamer。</p>
+<blockquote>
+<p><strong>强化学习算法</strong></p>
+<ul>
+<li><strong>无模型</strong>：基于价值（学习每种情形有多好）、基于策略（学习采取哪个动作）、Actor-Critic（同时学习两者）。</li>
+<li><strong>基于模型</strong>：使用模型进行规划（学习模型），或使用混合方法（在模型之外同时学习策略和/或价值函数）。</li>
+</ul>
+</blockquote>
+<p>对某个问题选择哪一类方法取决于多个因素，例如：</p>
+<ul>
+<li>环境：它是否天然、易于建模？若是，基于模型的方法可能有效。是更容易估计价值，还是更容易直接学习策略？</li>
+<li>可用数据量：若数据有限，应选择能够复用过去经验的算法。</li>
+</ul>
+<h3 id="25-一个示例">2.5 一个示例<a hidden class="anchor" aria-hidden="true" href="#25-一个示例">#</a></h3>
+<p>让我们看一个完整的强化学习项目：学习让 Starship 火箭着陆。该项目的目标是控制下降末段，使飞行器以竖直姿态落在着陆垫上。环境使用 Unity 构建，训练使用 Unity ML-Agents 工具包和 PPO [Schulman, Wolski, et al. 2017] 完成；PPO 是一种无模型的 Actor-Critic 强化学习算法。智能体接收描述火箭状态的观测，例如位置、速度和姿态，并必须在 162 个离散动作中选择，动作组合包括发动机开关、发动机推力矢量控制和 RCS 指令。</p>
+<p><strong>图 2.1：强化学习环境的三维渲染图。火箭正点火减速，并向着陆垫降落。</strong></p>
+<p>这是一个天然的强化学习问题，因为它很容易被表述为一场游戏。状态对应火箭在某时刻的物理情形：它在哪里、移动速度如何、姿态如何。它是由 11 个实数构成的向量。动作是智能体可用的控制决策，例如点火、改变发动机方向或使用侧向推进器。奖励应当捕捉任务目标，即成功着陆。换言之，我们不告诉智能体如何着陆；我们只定义什么算成功，然后让它通过试错自行发现策略。</p>
+<p>这个问题也有助于说明前面讨论的四项主要挑战。</p>
+<p><strong>信用分配问题。</strong> 环境中的轨迹通常跨越数千个时间步，而奖励只在回合结束时给出。一次成功着陆可能依赖数千个动作组成的序列，并不清楚哪些动作导致了成功。智能体必须根据这些动作对最终奖励产生的长期影响，发现应当强化哪些动作。</p>
+<p><strong>优化不稳定性。</strong> 训练期间的奖励曲线是我们判断智能体是否改进的唯一信号。这与监督学习中平滑的损失曲线截然不同。</p>
+<p><strong>图 2.2：训练过程中的奖励曲线。</strong></p>
+<p><strong>奖励函数。</strong> 这可能是该项目最困难的部分。理想情况下，应使用直接编码任务真实目标的简单奖励函数：成功着陆时给 $+1$，否则给 $0$。但该奖励极其稀疏：训练开始时，随机策略几乎不可能让火箭着陆——火箭从 5,000 米高空、随机姿态开始。即使给予极大的探索预算，偶然获得一次成功着陆也极不可能，因此智能体永远收不到学习信号。</p>
+<p>一种解决办法是提供更稠密的奖励，例如靠近着陆垫时给予小的正奖励、速度过高时给予小的负奖励等。但这非常微妙，因为容易出现奖励黑客：智能体可能学会最大化奖励，却并未真正成功着陆。例如，它可能学会悬停在着陆垫上方某个高度；这样既能因靠近目标得到较高奖励，却永远不落地。</p>
+<p>另一种办法是使用<strong>课程学习</strong>：不直接从完整问题开始，而是从更容易的版本开始，使随机探索也能产生一些成功着陆。例如，可让火箭出生在更靠近地面的位置，或使用更有利的初始姿态。这样，智能体更容易体验成功，然后随着训练推进，逐步学会处理更困难的情况。</p>
+<p>最终，项目选择了稀疏奖励函数与课程学习的组合。训练初期这仍不足够，因此还短暂使用了模仿学习：提供成功行为的演示，让智能体至少几次获得奖励。只要它发现了通向成功的轨迹，标准强化学习便接手，继续在越来越困难的轨迹上改进策略。模仿阶段占总训练量不足 $0.001\%$；真正的进展来自强化学习。课程开始时，飞船从 500 米高处生成；最困难的阶段则从 5,000 米高空、随机姿态生成。由于着陆难度在训练过程中不断提高，这也解释了奖励曲线为什么不单调。</p>
+<p><strong>探索—利用困境。</strong> 训练时，强化学习算法（PPO）确保策略始终保留少量随机性，从而可以探索，即尝试按智能体当前知识看似次优的动作。这里尤其需要探索，因为课程学习过程中设置不断变化：智能体必须持续探索，不能陷入只适用于当前课程等级的局部最优。</p>
+<p>欲进一步了解该项目，可访问 <a href="https://github.com/alxndrTL/Landing-Starships">https://github.com/alxndrTL/Landing-Starships</a>。</p>
+<h1 id="第二部分深入理解">第二部分：深入理解<a hidden class="anchor" aria-hidden="true" href="#第二部分深入理解">#</a></h1>
+<h2 id="第-3-章价值函数">第 3 章：价值函数<a hidden class="anchor" aria-hidden="true" href="#第-3-章价值函数">#</a></h2>
+<p>本章将详细介绍计算价值函数的不同方法。我们将看到，所有方法无论表面上差异多大，都遵循共同的模式。</p>
+<p>如第 2 章所述，这些函数将在下游用于推导策略。</p>
+<h3 id="31-全局视角">3.1 全局视角<a hidden class="anchor" aria-hidden="true" href="#31-全局视角">#</a></h3>
+<p>对于给定的策略 $\pi$，我们需要估计处于某个状态 $s$ 有多好。我们将这一估计称为<strong>价值函数</strong>，记作 $V^\pi$，并对每个状态 $s$ 定义其为：从 $s$ 出发并按 $\pi$ 行动时，智能体将获得的未来奖励的期望总和。</p>
+$$
+V^\pi(s) = \mathbb{E}_\pi\left[\sum_{k=0}^{\infty}\gamma^k R_{t+k+1} \Bigg| S_t = s\right]
+$$<p>不必被期望或无限和的符号吓到：</p>
+<ul>
+<li><strong>期望</strong>的含义是：在所有从 $s$ 出发可能发生的未来中，如果遵循 $\pi$，我将获得的平均总奖励是多少？</li>
+<li><strong>无限和</strong>表示我们关心的是长期奖励，而不仅仅是即时奖励。我们引入折扣因子 $\gamma \in [0,1)$ 来确保即使回合永不结束，求和也能收敛。它的副作用是让智能体对遥远的未来奖励关注更少。</li>
+</ul>
+<p>期望内部的项称为<strong>回报</strong>，记作 $G_t = \sum_{k=0}^{\infty}\gamma^k R_{t+k+1}$。</p>
+<p>有时我们还需要一个更精细的量——<strong>动作价值函数</strong> $Q^\pi$，它估计在状态 $s$ 下采取动作 $a$ 并在此后遵循 $\pi$ 有多好：</p>
+$$
+Q^\pi(s, a) = \mathbb{E}_\pi\left[\sum_{k=0}^{\infty}\gamma^k R_{t+k+1} \Bigg| S_t = s, A_t = a\right]
+$$<p>定义与之前相同，只是我们还额外条件于在状态 $s$ 下采取的第一个动作 $a$。这两个量都给了我们在给定策略下评估状态或动作好坏的方法。</p>
+<p><strong>示例：</strong></p>
+<p>考虑一个 $4 \times 4$ 的网格，智能体从左上角出发，想要到达右下角。每步可以向上、下、左、右移动（会将智能体带离网格的动作使其停留在原处）。每步获得 $-1$ 的奖励，到达目标时回合结束。因此，最大化奖励等价于尽快到达目标。</p>
+<p>考虑策略 $\pi$：以等概率向右或向下移动。$V^\pi$ 在每个状态的值是什么样的？你可以尝试手动计算几个状态（从靠近目标的状态开始会更容易）。</p>
+$$
+\begin{array}{cccc}
+-7.9 & -6.9 & -6.3 & -6.0 \\
+-6.9 & -5.5 & -4.5 & -4.0 \\
+-6.3 & -4.5 & -3.0 & -2.0 \\
+-6.0 & -4.0 & -2.0 & \star
+\end{array}
+$$<p>这些值反映了离目标越远的状态，其价值就越负。因此，我们有了一个衡量状态&quot;好坏&quot;的度量。</p>
+<p>不同的策略会产生截然不同的价值，因此这种&quot;好坏&quot;是相对于我们所研究的策略而言的：</p>
+<ul>
+<li><strong>最优策略</strong> $\pi^*$ 仅向目标移动并避免浪费动作，将给出 $V^*(0,0) = -6$，其中记 $V^* = V^{\pi^*}$。</li>
+<li>仅向右移动的策略 $\pi_1$ 会为所有不在最后一行的状态给出 $-\infty$ 的价值。</li>
+</ul>
+<p><strong>注：</strong> 在上例中，价值函数 $V^\pi$ 以数组的形式呈现，这很自然，因为状态是离散的。在状态连续的环境中，一种方案是将其离散化，从而回到之前的情况。另一种在现代强化学习中更常见的方案是使用函数逼近器，我们将在本书后面展开这一思路。</p>
+<p>那么，我们究竟如何计算 $V^\pi(s)$？如果你手动尝试了前面的例子，可能会发现其中涉及某种递推。让我们显式地分析一个特定格子。考虑原始策略 $\pi$（向右或向下各 $1/2$ 概率）下的 $V^\pi(3,2)$，即目标左侧的格子。我们能对它说什么？</p>
+<p>从该格子出发，$\pi$ 以各 $1/2$ 的概率选择&quot;向右&quot;或&quot;向下&quot;：</p>
+<ul>
+<li>如果选择&quot;向右&quot;，智能体到达目标：获得 $-1$ 的奖励且回合结束，因此该分支给出的总未来奖励为 $-1$。</li>
+<li>如果选择&quot;向下&quot;，该动作被阻止（已在最后一行）：智能体停留在原处，获得 $-1$，并仍处于同一个状态 $(3,2)$，从而相同的期望未来等待着它。因此该分支给出的总未来奖励为 $-1 + \gamma V^\pi(3,2)$。权重 $\gamma$ 存在是因为 $-1$ 是即时获得的，而未来 $V^\pi(3,2)$ 在一步之后才获得，因此要乘以折扣因子 $\gamma$（示例中我们取 $\gamma = 1$）。</li>
+</ul>
+<p>将两个分支合并：</p>
+$$
+V^\pi(3,2) = \frac{1}{2}\left(-1\right) + \frac{1}{2}\left(-1 + \gamma V^\pi(3,2)\right)
+$$<p>求解 $V^\pi(3,2)$ 得到 $V^\pi(3,2) = -2$，与网格中的值一致。</p>
+<p>我们看到，一个状态的价值是用其可能后继状态的价值来表达的，而后继状态的价值又可能依赖于原状态的价值。这不是一次性的计算。</p>
+<p>将这一推理推广，便得到 <strong>Bellman 方程</strong> [Bellman 1961]：</p>
+$$
+V^\pi(s) = \sum_a \pi(a|s) \sum_{s'} p(s'|s, a)\left[r(s, a) + \gamma V^\pi(s')\right]
+$$<p>外层和是对 $\pi$ 在 $s$ 下可能选择的动作取平均。内层和是对环境的可能响应取平均：每个都通向一个后继状态 $s'$ 并伴随奖励 $r(s, a)$。这个未来具有价值 $V^\pi(s')$，并乘以折扣因子 $\gamma$（或者换个说法，它给出的折扣未来奖励为 $\gamma V^\pi(s')$）。</p>
+<p>$\pi(a|s)$ 是已知的，因为我们正在评估给定的策略 $\pi$。$p(s'|s, a)$ 和 $r(s, a)$ 一般未知，除非我们拥有环境模型。我们暂且保留它们，就像我们知道它们一样。</p>
+<p>我们可以将这一情形图形化，未来展开为一棵树，树的每一层对应未来的一个时间步，每条分支对应可能的动作或新状态。这就是所谓的<strong>备份图</strong>：</p>
+<pre tabindex="0"><code>        s
+    a₁  a₂  a₃    ← π(a|s)
+   /|\  /|\  /|\
+  s&#39; s&#39; s&#39; ...     ← p(s&#39;|s, a)
+</code></pre><p>顶部是当前状态 $s$。从它出发，智能体可以选择不同动作，用黑色圆盘表示，每条分支用 $\pi(a|s)$ 加权。然后从每个动作，环境可以以不同方式响应，导向不同后继状态，每条分支用 $p(s'|s, a)$ 加权。这一模式无限重复，直到回合终止。</p>
+<p>按定义，$V^\pi(s)$ 是遍历这整棵（可能无限大的）树并遵循 $\pi$ 时收集到的期望总奖励。因此，计算 $V^\pi(s)$ 相当于遍历这棵树并对沿路收集到的奖励求和。</p>
+<p>同样的推理适用于动作价值函数 $Q^\pi(s, a)$。唯一区别是动作 $a$ 已固定（无论 $\pi$ 说在 $s$ 处该做什么，我们都承诺采取它），因此第一层分支消失了。这给出了 $Q^\pi$ 的 <strong>Bellman 方程</strong>：</p>
+$$
+Q^\pi(s, a) = \sum_{s'} p(s'|s, a)\left[r(s, a) + \gamma \sum_{a'} \pi(a'|s') Q^\pi(s', a')\right]
+$$<p>相应的备份图从动作节点而非状态节点开始。结构与之前相同，只是偏移了半层：树现在交替&quot;环境，然后策略&quot;而非&quot;策略，然后环境&quot;。</p>
+<p>将 Bellman 方程应用于前面的网格，每个格子得到一个方程，它们共同组成一个完整刻画 $V^\pi$ 的方程组：</p>
+$$
+\begin{cases}
+V^\pi(0,0) = \frac{1}{2}\left(-1 + V^\pi(0,1)\right) + \frac{1}{2}\left(-1 + V^\pi(1,0)\right) \\
+\cdots \\
+V^\pi(2,2) = \frac{1}{2}\left(-1 + V^\pi(2,3)\right) + \frac{1}{2}\left(-1 + V^\pi(3,2)\right) \\
+\cdots \\
+V^\pi(3,2) = \frac{1}{2}\left(-1 + V^\pi(3,3)\right) + \frac{1}{2}\left(-1 + V^\pi(3,2)\right) \\
+\cdots
+\end{cases}
+$$<p>前面网格中显示的 16 个值就是该方程组的唯一解。</p>
+<p>注意，在本例中我们能写出完整方程是因为我们知道环境动力学（$p(s'|s, a)$ 在本例中要么为 0 要么为 1）。如果不知道动力学，我们将无法展开 Bellman 方程的期望，只能停留在：</p>
+$$
+\begin{aligned}
+V^\pi(s) &= \mathbb{E}_\pi\left[R_{t+1} + \gamma V^\pi(S_{t+1}) \mid S_t = s\right] \\
+Q^\pi(s, a) &= \mathbb{E}_\pi\left[R_{t+1} + \gamma Q^\pi(S_{t+1}, A_{t+1}) \mid S_t = s, A_t = a\right]
+\end{aligned}
+$$<p>这种用 Bellman 方程重新表述的方法统一了所有基于价值的方法。它们都试图以某种方式遍历备份图来估计 $V^\pi$ 或 $Q^\pi$。遍历的方式由两个问题决定：</p>
+<ul>
+<li><strong>多深？</strong> 我们是将树一直展开到回合结束，还是提前停止并用当前对 $V^\pi$ 的估计来代替剩余部分？</li>
+<li><strong>多宽？</strong> 在每个分支点，我们是采样单条路径，还是展开全部分支并用概率加权平均？即，我们是采样期望还是精确计算期望？</li>
+</ul>
+<p>对这两个问题的不同回答组合产生了不同的算法家族。本章剩余部分围绕这一思想展开：我们将看到 Monte Carlo 方法、时序差分学习和动态规划，尽管外观迥异，不过是遍历同一棵树的不同方式。</p>
+<pre tabindex="0"><code>              宽度
+          采样    期望
+深度  1步      TD      DP
+    完整回合  MC      穷举
+</code></pre><h3 id="32-动态规划">3.2 动态规划<a hidden class="anchor" aria-hidden="true" href="#32-动态规划">#</a></h3>
+<p>在动态规划（DP）设定中，我们假设环境动力学 $p(s'|s, a)$ 和 $r(s, a)$ 是已知的。Bellman 方程可以直接应用，无需采样：在每个状态，我们展开备份图的全部支并按真实概率加权，就像 4×4 网格示例中所做的那样。</p>
+<p>这给出一个包含 $|\mathcal{S}|$ 个方程、$|\mathcal{S}|$ 个未知数的方程组，求解即可得到 $V^\pi$。解析求解是可行的，但实践中很少这样做，因为 $|\mathcal{S}|$ 可能很大。我们可以改为迭代应用以下 <strong>Bellman 算子</strong>：</p>
+$$
+\mathcal{L}^\pi : \begin{cases} \mathbb{R}^{|\mathcal{S}|} \to \mathbb{R}^{|\mathcal{S}|} \\ V \mapsto R^\pi + \gamma P^\pi V \end{cases}
+$$<p>其中 $R^\pi + \gamma P^\pi V$ 是向量形式的 Bellman 方程右端。因为 $\mathcal{L}^\pi$ 是压缩映射，Banach 不动点定理保证了这一迭代收敛到 $V^\pi$。这就是<strong>策略评估</strong>步骤。</p>
+<p>然后，我们希望利用 $V^\pi$ 找到更好的策略。思路很简单：从状态 $s$ 出发，令 $\pi'(s)$ 为根据 $V^\pi$ 看起来最好的动作，即：</p>
+$$
+\pi_{k+1}(s) = \arg\max_a \sum_{s'} p(s'|s, a)\left[r(s, a) + \gamma V^{\pi_k}(s')\right]
+$$<p>这就是<strong>策略改进</strong>步骤。交替执行评估和改进这两个步骤，便得到了<strong>策略迭代</strong>算法。</p>
+<pre tabindex="0"><code>V = V^π  →  π = greedy(V)  →  V, π  →  ...  →  V*, π*
+</code></pre><p>关于动态规划的更多细节（形式化证明、伪代码，以及价值迭代算法），请参阅本书的补充材料。</p>
+<p>当然，该方法的主要局限是需要完美的环境模型，而这在大多数实际问题中并不可得。下面我们来看如何放松这一假设。</p>
+<h3 id="33-monte-carlo-方法">3.3 Monte Carlo 方法<a hidden class="anchor" aria-hidden="true" href="#33-monte-carlo-方法">#</a></h3>
+<p>现在我们放弃已知动力学的假设。没有 $p(s'|s, a)$，我们无法再计算 Bellman 方程中的期望。但期望可以用采样来估计，因此与其直接计算：</p>
+$$
+V^\pi(s) = \mathbb{E}_\pi\left[G_t \mid S_t = s\right]
+$$<p>我们将在环境中收集经验来计算其估计值。具体来说，我们可以对每次访问 $s$ 后获得的回报取平均：</p>
+$$
+V^\pi(s) \approx \frac{1}{N(s)} \sum_{t: S_t = s} G_t
+$$<p>其中 $N(s) = |\{t : S_t = s\}|$ 是在收集到的经验中（跨时间步和回合）在策略 $\pi$ 下访问 $s$ 的次数。</p>
+<p>在备份图方面，我们不展开所有分支且只深入一步，而是采样单条路径并一路跟随到回合结束。我们等到回合终止，然后用实际回报来更新我们对 $V^\pi$ 的估计。这就是 <strong>Monte Carlo 评估</strong>算法。</p>
+<p>其更新规则通常以增量形式写出，即当我们访问 $S_t$ 并观察到回报 $G_t$ 时，按下式更新 $V(S_t)$：</p>
+$$
+V(S_t) \leftarrow V(S_t) + \alpha\left[G_t - V(S_t)\right]
+$$<p>其中 $\alpha > 0$ 是学习率。当 $\alpha = 1/N(S_t)$ 时，此更新与维护上述运行均值完全等价。</p>
+<p><strong>Monte Carlo 控制</strong>算法与之类似，但不用 $V^\pi$ 而是更新 $Q^\pi$ 并据此改进策略，类似于 DP 中的改进步骤：</p>
+$$
+\forall s, \pi_{k+1}(s) = \arg\max_a Q^{\pi_k}(s, a)
+$$<p>注意这就是为什么我们估计 $Q^\pi$ 而非 $V^\pi$：仅有 $V^\pi$ 的话，比较动作需要对后继状态按 $p(s'|s, a)$ 求和，而这里我们无法获得这些信息。$Q^\pi$ 吸收了这种依赖。这正是我们当初引入 $Q^\pi$ 的原因。</p>
+<p>但这里出现了一个 DP 中不存在的新问题：在 DP 中，动力学已知，每个动作都通过期望 $\sum_{s',r} p(s', r|s, a)[\cdots]$ 隐式地被&quot;尝试&quot;。而在 MC 中，了解一个动作价值的唯一途径是在环境中真正采取它。如果 $\pi_{k+1}$ 变得完全贪心，它将永远只选择当前看起来最好的动作，其他动作将永不再被尝试，其 Q 值永不被更新，我们就永远无法发现其中某个可能实际上更好。策略将卡在智能体碰巧最初计算出的任何估计值上。</p>
+<p>这正是我们在第 1 章提到的<strong>探索—利用困境</strong>，它在智能体必须自己收集数据的那一刻便出现了。一种修正方法是永远不让策略基于 Q 变得完全贪心，而是使用 <strong>$\epsilon$-贪心</strong>策略：以 $1 - \epsilon$ 的概率采取贪心动作，以 $\epsilon$ 的概率采取均匀随机的动作。改进步骤变为：</p>
+$$
+\pi_{k+1}(a|s) = \begin{cases}
+1 - \epsilon + \frac{\epsilon}{|\mathcal{A}|} & \text{若 } a = \arg\max_{a'} Q^{\pi_k}(s, a') \\
+\frac{\epsilon}{|\mathcal{A}|} & \text{否则}
+\end{cases}
+$$<p>参数 $\epsilon \in [0,1]$ 控制权衡：小的 $\epsilon$ 积极利用但可能错过更好的动作，大的 $\epsilon$ 广泛探索但会浪费在当前看来次优的动作上。实践中，$\epsilon$ 通常设为如 $0.1$ 这样的小值，或在训练过程中衰减。</p>
+<p>综合以上，我们得到如下算法：</p>
+<p><strong>算法 — MC 控制</strong></p>
+<ol>
+<li>初始化 $Q(s, a)$，$\pi$ 为相对于 $Q$ 的 $\epsilon$-贪心策略</li>
+<li>对每个回合：
+<ol>
+<li>收集 $s_0, a_0, r_1, \ldots, s_{T-1}, a_{T-1}, r_T \sim \pi$</li>
+<li>$G \leftarrow 0$</li>
+<li>对 $t = T-1, \ldots, 0$：
+<ul>
+<li>$G \leftarrow \gamma G + r_{t+1}$</li>
+<li>$Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha\left[G - Q(s_t, a_t)\right]$</li>
+<li>$\pi(\cdot|s_t) \leftarrow \epsilon\text{-贪心}(Q(s_t, \cdot))$</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<p>代码：<code>little-book-rl/algos/value_based/tabular.py</code></p>
+<p>关于这种表述有一个重要注释，涉及评估和改进的交错。在伪代码中，策略在每次 Q 更新后立即更新（因此等价地在每个回合结束时更新）。这并不符合 DP 中评估和改进步骤的严格分离，在 DP 中我们先评估策略到收敛然后再改进它。</p>
+<p>换句话说，我们从不等待 $Q^{\pi_k}$ 被正确估计再转向 $\pi_{k+1}$。一旦观察到新的回报，Q 就被更新，$\pi$ 立即成为相对于新 Q 的 $\epsilon$-贪心策略。下一个回合则在新的策略下收集。</p>
+<p>立即利用新经验可以使策略改进更快。这也解释了为什么我们使用恒定学习率 $\alpha$ 而非 $1/N(s)$。因为 $\pi$ 在不断演化，很久以前收集的回报来自与当前策略不再匹配的策略。像 $1/N(s)$ 那样以相同权重平均它们会使估计偏向过去。恒定的 $\alpha$ 赋予最近回报更大的权重，这在策略本身是移动目标的情况下是可取的。</p>
+<p><strong>Monte Carlo 控制</strong>方法有两个缺点。首先，它仅适用于回合制任务：我们需要回合结束才能计算回报。其次，回报的方差可能非常高，尤其是对于长回合，这使得估计噪声大，从而收敛缓慢。</p>
+<p>下一类方法将解决这些缺点。如果不等回合结束才获得回报，而是用当前对 $V^\pi$ 的估计来近似轨迹的剩余部分，会怎样？</p>
+<h3 id="34-sarsa">3.4 SARSA<a hidden class="anchor" aria-hidden="true" href="#34-sarsa">#</a></h3>
+<p>SARSA 是<strong>时序差分</strong>（Temporal-Difference，TD）学习的一个实例。TD 与 Monte Carlo 相似之处在于它也依赖对备份图中单条路径的采样，但不同之处在于它不会等到回合结束才进行更新。相反，它只深入一步，并使用当前对 $V^\pi$ 的估计来近似剩余部分。这称为<strong>自举</strong>（bootstrapping）。</p>
+<p>具体来说，在观察到单次转移 $(S_t, A_t, R_{t+1}, S_{t+1})$ 后，我们将 $V(S_t)$ 的估计向 Bellman 方程预测的值更新，用 $V(S_{t+1})$ 作为对未来剩余部分的替代：</p>
+$$
+V(S_t) \leftarrow V(S_t) + \alpha\left[\underbrace{R_{t+1} + \gamma V(S_{t+1})}_{\text{target}} - V(S_t)\right]
+$$<p>方括号内的量称为 <strong>TD 误差</strong>：它衡量我们当前估计 $V(S_t)$ 与一个稍好的估计（基于真实奖励 $R_{t+1}$ 以及我们对后续的估计 $V(S_{t+1})$）之间的差距。我们推动 $V(S_t)$ 以减小这个 TD 误差。</p>
+<p>与 MC 相比，目标现在是 $R_{t+1} + \gamma V(S_{t+1})$ 而非完整回报 $G_t$。这解决了 MC 的两个主要缺点：回合不再需要终止，且目标的方差更低，因为它仅依赖于单次随机奖励和单次随机转移，而非整个未来。</p>
+<p>然而，该目标现在是有偏的：它依赖于 $V(S_{t+1})$，而这仅是估计值。这使得 TD 学习对 $V$ 的初始化特别敏感（例如，如果初始值与真实值相差很远，偏差可能需要很长时间才能消失）。</p>
+<p>控制版本作用于 Q 而非 V，产生了 <strong>TD 控制</strong>，也称为 <strong>SARSA</strong>：</p>
+$$
+Q(S_t, A_t) \leftarrow Q(S_t, A_t) + \alpha\left[R_{t+1} + \gamma Q(S_{t+1}, A_{t+1}) - Q(S_t, A_t)\right]
+$$<p>SARSA 的名称来源于更新所消耗的五元组 $(S_t, A_t, R_{t+1}, S_{t+1}, A_{t+1})$：状态、动作、奖励、下一个状态、下一个动作。</p>
+<p>与 MC 一样，我们使用 $\epsilon$-贪心策略来确保训练期间的探索：</p>
+<p><strong>算法 — SARSA</strong></p>
+<ol>
+<li>初始化 $Q(s, a)$，设 $\pi$ 为相对于 $Q$ 的 $\epsilon$-贪心策略</li>
+<li>对每个回合：
+<ol>
+<li>观察 $s_0$，采样 $a_0 \sim \pi(\cdot|s_0)$</li>
+<li>对 $t = 0, 1, 2, \ldots$ 直到 $s_t$ 为终止状态：
+<ul>
+<li>执行动作 $a_t$，观察 $r_{t+1}, s_{t+1}$</li>
+<li>采样 $a_{t+1} \sim \pi(\cdot|s_{t+1})$</li>
+<li>$Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha\left[r_{t+1} + \gamma Q(s_{t+1}, a_{t+1}) - Q(s_t, a_t)\right]$</li>
+<li>$\pi(\cdot|s_t) \leftarrow \epsilon\text{-贪心}(Q(s_t, \cdot))$</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<p>代码：<code>little-book-rl/algos/value_based/tabular.py</code></p>
+<p><strong>示例：MC 与 TD 在随机游走上的对比</strong></p>
+<p>为了体会 MC 和 TD 的差异，让我们考察 <strong>19 状态随机游走</strong>（Sutton et al. (2018) 例 6.2 扩展至 19 状态）。智能体从 19 个状态组成的链条中间出发，等概率向左或向右移动一步。到达最左端得 $-1$ 奖励，到达最右端得 $+1$，其他所有转移得 $0$。</p>
+<pre tabindex="0"><code>-1  ···  起点  ···  +1
+    0.5       0.5
+</code></pre><p>我们在此环境中比较 MC 和 TD 评估，两者都评估并遵循相同的随机策略。</p>
+<p><strong>收敛速度。</strong> 利用估计值与真实价值函数（在这个简单环境里易算得）之间的 RMS 误差，我们可以追踪两种方法的收敛速度。我们观察到 TD 比 MC 收敛快得多。</p>
+<p><strong>更新的方差。</strong> MC 看到的回报比 TD 目标具有大得多的方差，使其估计噪声更大。</p>
+<p><strong>跨运行方差。</strong> TD 估计的跨运行方差远低于 MC 估计。确实，MC 目标是完整的 Monte Carlo 回报，其方差随回合长度增长；而 TD 目标仅依赖于单次转移。</p>
+<p><strong>奖励的传播。</strong> 我们可以观察不同训练阶段估计出的价值函数，来看奖励如何在链条状态中反向传播。TD 比 MC 更可预测地将奖励从终止状态传播到内部状态。这是 TD 使用 bootstrapping 的结果，从而更好地利用了环境的马尔可夫性质。MC 将每个状态的估计独立处理，不利用状态间价值函数的结构。这提示我们：在马尔可夫性质较好成立的环境中，TD 往往更合适；否则，MC 可能是更稳妥的选择。</p>
+<h3 id="35-q-learning">3.5 Q-learning<a hidden class="anchor" aria-hidden="true" href="#35-q-learning">#</a></h3>
+<p>Q-learning 是 TD 的另一个实例，与 SARSA 相比有一处小而影响深远的改变。回顾 SARSA 的更新：</p>
+$$
+Q(S_t, A_t) \leftarrow Q(S_t, A_t) + \alpha\left[R_{t+1} + \gamma Q(S_{t+1}, A_{t+1}) - Q(S_t, A_t)\right]
+$$<p>目标中的动作 $A_{t+1}$ 是智能体在下一步<strong>实际采取</strong>的动作，采样自 $\pi$。由于 $\pi$ 是 $\epsilon$-贪心的，$A_{t+1}$ 大多数时候是贪心动作，但有时因探索而是随机动作。因此，目标 $R_{t+1} + \gamma Q(S_{t+1}, A_{t+1})$ 反映了 $\pi$ 自身的价值（包括其探索行为）。SARSA 在评估自己的行为，然后尝试改进它。</p>
+<p>这种方法看起来自然，因为我们正在评估具有探索性的 $\pi$。但我们也可以认为：探索是出于&quot;机械原因&quot;人为添加的，并非问题的本质，也不是我们最终想要优化的东西。我们可以尝试在评估时忽略它，同时仍用它来尝试动作并收集经验。</p>
+<p>更一般地说，目标是否应与我们当前遵循的行为绑定？即，我们应该从哪个策略中采样 $a'$ 来构造目标？</p>
+<p><strong>SARSA</strong>，或称 <strong>On-policy TD 控制</strong>，使用同一策略 $\pi$ 既行动又评估，这就是它被称为 <strong>on-policy</strong> 方法的原因。</p>
+<p><strong>Off-policy TD 控制</strong>将评估与行为解耦。通用更新仍然成立，但现在在环境中实际采取的动作采样自<strong>行为策略</strong> $b$：</p>
+$$
+A_t \sim b(\cdot|S_t)
+$$<p>而用于计算目标的动作 $a'$ 采样自我们想要评估的策略，即<strong>目标策略</strong> $\pi$：</p>
+$$
+a' \sim \pi(\cdot|S_{t+1})
+$$<p>行为策略 $b$ 负责生成经验：它必须探索。目标策略 $\pi$ 是我们实际评估和改进的策略：是我们最终关心的策略。</p>
+<p>Off-policy 方法的一个优势是可以从<strong>任何</strong>策略生成的经验中学习，而不仅仅是当前策略。这意味着我们可以重用旧策略下收集的旧经验。这在迁移到深度强化学习时会很有趣，因为数据效率变得重要（这就是你可能听说 Deep Q-learning 但未听说 Deep SARSA 的原因）。</p>
+<p>一个自然的选择是设：</p>
+$$
+\pi = \text{greedy}(Q), \quad b = \epsilon\text{-greedy}(Q)
+$$<p>这就是 <strong>Q-learning</strong> 所做的，其更新为：</p>
+$$
+Q(S_t, A_t) \leftarrow Q(S_t, A_t) + \alpha\left[R_{t+1} + \gamma \max_{a'} Q(S_{t+1}, a') - Q(S_t, A_t)\right]
+$$<p>我们也可以将 Q-learning 视为直接估计最优动作价值函数 $Q^*$，因为其目标是 Bellman 最优算子的一个采样。算法其余部分与 SARSA 相同，此处省略伪代码。</p>
+<p>代码：<code>little-book-rl/algos/value_based/tabular.py</code></p>
+<p><strong>Off-policy RL</strong> 方法从不同于当前训练策略的策略生成的转移中学习。<strong>Offline RL</strong> 方法从固定的转移数据集中学习，不与环境进行任何进一步交互。因此，任何离线 RL 方法都是 off-policy 的。</p>
+<h3 id="36-sarsa-与-q-learning">3.6 SARSA 与 Q-learning<a hidden class="anchor" aria-hidden="true" href="#36-sarsa-与-q-learning">#</a></h3>
+<p>经典的 <strong>Cliff Walking</strong> 环境（Sutton et al. (2018) 例 6.6）清晰展示了 on-policy 和 off-policy 方法在训练期间的不同行为。</p>
+<p>智能体在一个小网格中从起点导航到目标。底部行除两个端点外都是悬崖：踏入悬崖获得 $-100$ 奖励并将智能体送回起点。其他每步获得 $-1$。因此智能体希望尽快到达目标同时避开悬崖。</p>
+<p>最优路径在悬崖边缘上方，需要 13 步。我们在该环境上训练 SARSA 和 Q-learning，使用相同的 $\epsilon$-贪心探索（$\epsilon = 0.1$）和学习率。然后跟踪训练期间每回合收集的总奖励：</p>
+<p>SARSA 在训练期间表现好得多，但它学到的策略比 Q-learning 差：</p>
+<ul>
+<li>Q-learning 学到了<strong>最优</strong>策略，因为它在评估时不考虑探索。所有随机选择并导致悬崖的动作都没有反映在 Q-learning 的目标中。</li>
+<li>然而，这些反映在了 SARSA 的目标中，因此它学到一个更安全、避开悬崖的策略。</li>
+</ul>
+<p>如果探索是部署的内在部分（例如一个可能行为不完美的真实机器人），SARSA 的更安全行为可能更可取。</p>
+<h3 id="37-mc-与-td-之间">3.7 MC 与 TD 之间<a hidden class="anchor" aria-hidden="true" href="#37-mc-与-td-之间">#</a></h3>
+<p>到目前为止，我们已经看到了两个极端：MC 使用完整回报 $G_t$，TD 使用一步 bootstrap $R_{t+1} + \gamma V(S_{t+1})$。它们位于一个谱系的两端，具有相反的权衡：MC 方差高但无偏，TD 方差低但通过 bootstrapping 引入偏差。我们能否在两者之间插值，取二者之长？</p>
+<p><strong>n 步 TD</strong></p>
+<p>我们不只 bootstrap 一步，而是对 $n$ 个真实奖励求和，并在第 $n$ 个后继状态上 bootstrap。访问 $S_t$ 后，定义 <strong>n 步回报</strong>为：</p>
+$$
+G_t^{(n)} = R_{t+1} + \gamma R_{t+2} + \cdots + \gamma^{n-1} R_{t+n} + \gamma^n V(S_{t+n})
+$$<p>更新规则与 TD 相同，用 $G_t^{(n)}$ 代替一步目标：</p>
+$$
+V(S_t) \leftarrow V(S_t) + \alpha\left[G_t^{(n)} - V(S_t)\right]
+$$<p>设 $n = 1$ 恢复 TD。取足够大的 $n$ 以达到终止状态则恢复 MC。中间的 $n$ 在方差和偏差之间权衡：更大的 $n$ 使用更多真实奖励（bootstrapping 带来的偏差更小），但累积更多随机性（方差更大）。</p>
+<p>然而，单一的 $n$ 很少在整个过程中都是最优的。最佳选择既取决于状态，也取决于训练的进展：</p>
+<ul>
+<li><strong>空间上</strong>，邻居有准确价值估计的状态可以用小的 $n$（因为 bootstrap $V(S_{t+n})$ 可信），而被估计不准的价值包围的状态需要更大的 $n$ 以看穿有偏的 bootstrap 并触及真实奖励。</li>
+<li><strong>时间上</strong>，训练开始时 $V$ 到处是错的，每个 bootstrap 都有偏，大的 $n$ 更可取。但随着 $V$ 收敛，最优 $n$ 向下漂移，因为偏差已被吸收，方差成为主要关注点。</li>
+</ul>
+<p><strong>TD($\lambda$)</strong></p>
+<p>因此，<strong>TD($\lambda$)</strong> 将所有 n 步回报一次性平均，按 $\lambda \in [0, 1]$ 几何加权：</p>
+$$
+G_t^\lambda = (1 - \lambda)\sum_{n=1}^{\infty}\lambda^{n-1} G_t^{(n)}
+$$<p>关于 $\lambda$ 参数：</p>
+<ul>
+<li>$\lambda = 0$ 给出 TD(0)（此前我们简称的 TD）</li>
+<li>低的 $\lambda$ 值对短期回报赋予更大权重，但比固定 $n$ 更平滑，因为它仍对所有 $n$ 取平均</li>
+<li>高的 $\lambda$ 值对长期回报赋予更大权重</li>
+<li>$\lambda = 1$ 给出 MC</li>
+</ul>
+<p>代码：<code>little-book-rl/algos/value_based/tabular.py</code></p>
+<p>直观上，TD($\lambda$) 可以看作在偏差—方差权衡中&quot;对冲&quot;的方式，选择单一 $n$ 无法解决这种权衡。对所有 $n$ 取平均避免了依赖单个值的需要。事实上，在 19 状态随机游走上，TD($\lambda$) 在偏差—方差平面上 Pareto 优于 n 步 TD。</p>
+<p>这一思想在现代强化学习算法中被广泛使用，特别是在<strong>广义优势估计</strong>（Generalized Advantage Estimation, GAE）[Schulman, Moritz, et al. 2016] 中，它使用与 TD($\lambda$) 相同的目标：</p>
+$$
+A_t^{\text{GAE}(\lambda)} = G_t^\lambda - V(S_t) = \sum_{k=0}^{\infty}(\gamma\lambda)^k \delta_{t+k}
+$$<p>其中 $\delta_t = R_{t+1} + \gamma V(S_{t+1}) - V(S_t)$ 是 TD 误差。</p>
+<h3 id="38-神经网络">3.8 神经网络<a hidden class="anchor" aria-hidden="true" href="#38-神经网络">#</a></h3>
+<p>到目前为止，本章假设状态和动作是离散且足够少可以枚举的，这使得可以将 Q 存储在表格中并独立更新每个 $(s, a)$。这在两方面存在问题：</p>
+<ul>
+<li>许多现实问题具有连续状态空间（涉及位置或速度的物理控制任务）或巨大的离散空间（LLM 中可能的状态是所有可能的 token 序列）。我们永远无法在训练期间访问并学习每一个格子。</li>
+<li>在表格情况下，每个格子被独立学习，状态之间潜在的&quot;接近性&quot;未被利用。然而，我们可以预期价值函数在状态之间是平滑的，即我们可以将从某个状态学到的知识泛化到其邻居。</li>
+</ul>
+<p>解决方法是<strong>函数逼近</strong>：用参数化函数 $Q_\theta(s, a)$ 替代表格并学习 $\theta$。我们通常用神经网络实现 $Q_\theta$，这就是为什么我们开始谈论<strong>深度</strong>强化学习。</p>
+<pre tabindex="0"><code> x  ẋ  θ  θ̇
+  \  |  |  /
+   Q_θ(s, ·)
+   /       \
+left      right
+</code></pre><p>上图为 CartPole 上的 Q 网络，目标是通过左右移动小车来平衡杆。输入是环境状态（位置、速度、角度、角速度），输出是各动作在该状态下的价值。</p>
+<p>原则上，前面任何在表格情况下讨论的算法都可以扩展到函数逼近的情况。实践中，基于价值的深度强化学习由 Q-learning 风格的方法主导，因为它们具有我们前面提到的数据效率。这就是为什么你遇到的每个 Deep Q-learning 实现都会有某种<strong>经验回放缓冲区 $\mathcal{D}$</strong>，用于存储过去但仍可用于训练当前策略的转移。</p>
+<p>回顾第 3.5 节的 Q-learning 更新：</p>
+$$
+Q(S_t, A_t) \leftarrow Q(S_t, A_t) + \alpha\left[y - Q(S_t, A_t)\right], \quad y = R_{t+1} + \gamma \max_{a'} Q(S_{t+1}, a')
+$$<p>这可以视为向 TD 目标 $y$ 迈出的一步。使用参数化 $Q_\theta$，自然类比是通过 SGD 最小化到该目标的平方距离：</p>
+$$
+\mathcal{L}(\theta) = \mathbb{E}_{(s,a,r,s') \sim \mathcal{D}}\left[\left(y - Q_\theta(s, a)\right)^2\right], \quad y = r + \gamma \max_{a'} Q_\theta(s', a')
+$$<p>由此产生两个复杂因素：</p>
+<ul>
+<li>轨迹中的连续转移高度相关，违反了 SGD 的 i.i.d. 假设。这对 off-policy 方法问题较小，因为我们可以从任何过去的转移中采样。</li>
+<li>目标 $y$ 依赖于我们正在更新的 $\theta$。</li>
+</ul>
+<p>这两个复杂因素使得 DQN 不同于标准的监督回归。</p>
+<p>历史上，<strong>Deep Q-learning</strong> [Mnih et al. 2015] 是第一个在大规模上解决这些问题并用深度神经网络玩 Atari 游戏达到人类水平的算法。DQN 的主要创新是引入<strong>目标网络</strong>，它是一个单独的网络副本 $Q_{\theta^-}$，用于计算目标：</p>
+$$
+y = r + \gamma \max_{a'} Q_{\theta^-}(s', a')
+$$<p>目标参数 $\theta^-$ 保持固定，仅每隔几千步与 $\theta$ 同步一次。</p>
+<p><strong>注：</strong> 原论文的架构是一个小型卷积网络，读取四帧堆叠的画面，输出层每个动作一个头。</p>
+<p>DQN 的一个实际限制是它仅适用于离散动作空间，因为网络必须为每个动作产生一个输出，并在其上应用 max。</p>
+<p><strong>完整算法：</strong></p>
+<p><strong>算法 — Deep Q-learning (DQN)</strong></p>
+<ol>
+<li>初始化回放缓冲区 $\mathcal{D}$</li>
+<li>随机初始化 $\theta$；设 $\theta^- \leftarrow \theta$</li>
+<li>对 episode $= 1, \ldots, M$：
+<ol>
+<li>观察初始状态 $s$</li>
+<li>重复：
+<ul>
+<li>$a \leftarrow \epsilon\text{-贪心}(Q_\theta(s, \cdot))$</li>
+<li>执行 $a$，观察 $r, s'$</li>
+<li>将 $(s, a, r, s')$ 存入 $\mathcal{D}$</li>
+<li>从 $\mathcal{D}$ 采样小批量 $\mathcal{B}$</li>
+<li>对 $ (s_j, a_j, r_j, s'_j) \in \mathcal{B}$：$y_j \leftarrow r_j + \gamma \max_{a'} Q_{\theta^-}(s'_j, a')$</li>
+<li>对 loss $\frac{1}{|\mathcal{B}|}\sum_j \left(y_j - Q_\theta(s_j, a_j)\right)^2$ 做梯度步</li>
+<li>$s \leftarrow s'$</li>
+<li>每隔 $C$ 步 $\theta^- \leftarrow \theta$</li>
+</ul>
+</li>
+<li>直到 $s$ 为终止状态</li>
+</ol>
+</li>
+</ol>
+<p>代码：<code>little-book-rl/algos/value_based/dqn.py</code></p>
+<p><strong>示例：Atari Breakout</strong></p>
+<p>CleanRL [Huang et al. 2022] 项目提供了一个单文件、不到 300 行的 DQN 实现，你可以在 Atari 游戏上运行，设置与原论文非常相似：github.com/vwxyzjn/cleanrl。</p>
+<p>强化学习训练的一个核心困难在于缺乏可靠的信号来监控训练。奖励曲线值得观察，但它是监督学习中 loss 的不良类比：由于环境随机性和 $\epsilon$-贪心探索，它噪声大，并且只与我们实际优化的目标（本例中的 TD 误差）间接相关。</p>
+<p>TD loss（即 Q 网络的回归 loss）也不是一个好的跟踪信号。回归目标是一个移动的量，它（我们希望）随着策略改进并访问新状态而在训练过程中变化。因此 TD loss 不是任何固定目标的值，在训练步骤间跟踪它并不真正有意义。它可能在训练健康时上升（找到了更好的策略并探索状态空间的新区域），也可能在训练卡在退化策略上时下降。</p>
+<p>与监督学习（例如语言建模）不同，在那里一万亿参数模型的 loss 可以看起来非常平滑，而深度强化学习的 loss 曲线往往充满噪声。</p>
+<hr>
+<h2 id="第-4-章策略优化方法">第 4 章：策略优化方法<a hidden class="anchor" aria-hidden="true" href="#第-4-章策略优化方法">#</a></h2>
+<p>在第 3 章中，我们专注于学习价值函数 $V$ 或 $Q$，并通过相对于 $Q$ 贪心地行动来隐式地恢复策略。策略本身从来不是优化的对象：我们尝试让 $Q_\theta$ 满足 Bellman 方程，策略则通过 $\arg\max_a Q_\theta(s, a)$ 派生。</p>
+<p>本章我们走不同的路径：直接参数化策略并学习其参数。这就是<strong>策略优化方法</strong>的领域。</p>
+<h3 id="41-设定">4.1 设定<a hidden class="anchor" aria-hidden="true" href="#41-设定">#</a></h3>
+<p>我们将策略参数化为 $\pi_\theta(a|s)$，通常是一个神经网络，将状态映射到动作上的分布。</p>
+<pre tabindex="0"><code>s → π_θ → [π_θ(a₁|s), π_θ(a₂|s), π_θ(a₃|s)]
+</code></pre><p>离散动作空间的策略网络，$|\mathcal{A}|=3$。对给定状态，网络输出动作上的分布。</p>
+<p>我们已经可以看到这如何处理连续动作空间：通过输出连续分布的参数（如高斯的均值和方差）。</p>
+<p>我们将学习最大化期望回报策略的问题表述为优化：</p>
+$$
+J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta}\left[G(\tau)\right]
+$$<p>其中 $\tau = (S_0, A_0, R_1, S_1, A_1, R_2, \ldots, S_T)$ 是在环境中遵循 $\pi_\theta$ 采样的轨迹，$G(\tau) = \sum_{t=0}^{T-1}\gamma^t R_{t+1}$ 是其折扣回报。</p>
+<p>那么优化问题是：</p>
+$$
+\theta^* = \arg\max_\theta J(\theta)
+$$<p>在第 3 章中，我们最小化的 loss 只是一个代理目标，而这里 $J(\theta)$ <strong>就是</strong>我们关心的量（期望回报），我们直接对它求微分。</p>
+<p>两类算法以不同方式解决此问题：</p>
+<ul>
+<li><strong>策略梯度方法</strong>通过策略梯度定理计算 $\nabla_\theta J(\theta)$ 并应用梯度上升（REINFORCE）</li>
+<li><strong>信任域方法</strong>构建一个局部近似 $J$ 的代理目标并在信任域内优化它（PPO）</li>
+</ul>
+<h3 id="42-策略梯度方法">4.2 策略梯度方法<a hidden class="anchor" aria-hidden="true" href="#42-策略梯度方法">#</a></h3>
+<h4 id="421-策略梯度定理弱形式-spg">4.2.1 策略梯度定理（弱形式）— SPG<a hidden class="anchor" aria-hidden="true" href="#421-策略梯度定理弱形式-spg">#</a></h4>
+<p><strong>策略梯度定理</strong>旨在给出一种可用采样估计 $\nabla_\theta J(\theta)$ 的表达式。其关键价值在于，这一步并不平凡：$\theta$ 参数化的是采样分布，而非被积函数，因此直接在积分号下求导并不能直接得到所需的期望。</p>
+<p>该定理有两种形式。<strong>较弱</strong>的形式表述为：</p>
+$$
+\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta}\left[G(\tau)\sum_{t=0}^{T-1}\nabla_\theta \log \pi_\theta(A_t|S_t)\right]
+$$<p>我们实际上可以对这一公式有很好的直觉。对于一条被采样且获得了回报 $G(\tau)$ 的轨迹 $\tau$：</p>
+<ul>
+<li>$\nabla_\theta \log \pi_\theta(A_t|S_t)$ 是参数空间中使得 $A_t$ 在 $S_t$ 下更可能的方向</li>
+<li>我们将这些方向沿轨迹的所有时间步求和，得到使得 $\tau$ 更可能的方向（即如果朝该方向迈进一步，$\tau$ 现在会更可能）。因此这是一个 $\mathbb{R}^{|\theta|}$ 向量，其中 $|\theta|$ 是参数数量</li>
+<li>得到的向量用轨迹回报 $G(\tau)$，一个标量，进行缩放。如果轨迹好（$G(\tau)$ 大且正），我们朝使其所有动作更可能的方向迈步；如果差，朝相反方向迈步</li>
+</ul>
+<p>该公式可通过采样近似：</p>
+$$
+\nabla_\theta J(\theta) \approx \frac{1}{N}\sum_{i=1}^{N} G(\tau_i)\sum_{t=0}^{T_i-1}\nabla_\theta \log \pi_\theta(a_t^{(i)}|s_t^{(i)})
+$$<p>这引出了如下算法，常称为<strong>简单策略梯度</strong>（Simple Policy Gradient, SPG）[Achiam 2018]：</p>
+<p><strong>算法 — SPG</strong></p>
+<ol>
+<li>随机初始化策略参数 $\theta$</li>
+<li>对 iteration $= 1, \ldots, M$：
+<ol>
+<li>用 $\pi_\theta$ 收集 $N$ 条轨迹 $\{\tau_i\}_{i=1}^{N}$</li>
+<li>对每条轨迹 $\tau_i$：计算回报 $G(\tau_i) = \sum_{t=0}^{T_i-1}\gamma^t r_{t+1}^{(i)}$</li>
+<li>$\hat{g} \leftarrow \frac{1}{N}\sum_{i=1}^{N} G(\tau_i)\sum_{t=0}^{T_i-1}\nabla_\theta \log \pi_\theta(a_t^{(i)}|s_t^{(i)})$</li>
+<li>$\theta \leftarrow \theta + \alpha \hat{g}$</li>
+</ol>
+</li>
+</ol>
+<p>代码：<code>little-book-rl/algos/policy_based/spg.py</code></p>
+<p><strong>关于代码中&quot;loss&quot;的注记。</strong></p>
+<p>在典型的 PyTorch SPG 实现中，你会看到类似如下内容：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>loss <span style="color:#f92672">=</span> <span style="color:#f92672">-</span>(policy(obs)<span style="color:#f92672">.</span>log_prob(act) <span style="color:#f92672">*</span> weight)<span style="color:#f92672">.</span>mean()
+</span></span></code></pre></div><p>其中 <code>obs</code> 和 <code>act</code> 是采样轨迹的状态和动作，<code>weight</code> 对 SPG 而言是 $G(\tau)$。梯度由 <code>torch.autograd</code> 计算。</p>
+<p>这个量被类比为监督学习中的&quot;loss&quot;，但它不应被视为通常意义上的 loss：</p>
+<ul>
+<li>其数值并不包含关于策略表现好坏的信息。虽然 <code>grad(loss)</code> 确实指向 $\nabla_\theta J(\theta)$ 的相反方向，但这并不意味着 <code>loss</code> 的值就是 $J(\theta)$。</li>
+<li>即使作为梯度信号，它仅在<strong>用于收集数据的参数处</strong>有效。批次中存储的轨迹 <code>(obs, act)</code> 采样自旧策略，而策略梯度定理要求期望在该同一策略下取。因此，对于该批次上的<strong>第一个</strong>梯度步，估计是正确的。但如果我们在同一批次上取第二个梯度步，$\theta$ 已经移动，<code>grad(loss)</code> 将不再估计 $\nabla_\theta J(\theta)$。这使得策略梯度方法天然是 <strong>on-policy</strong> 的，这也是为什么它们往往比前一章的 off-policy Q-learning 方法数据效率更低（无法使用回放缓冲区）。</li>
+</ul>
+<h4 id="422-策略梯度定理reward-to-go-形式-reinforce">4.2.2 策略梯度定理（reward-to-go 形式）— REINFORCE<a hidden class="anchor" aria-hidden="true" href="#422-策略梯度定理reward-to-go-形式-reinforce">#</a></h4>
+<p>在定理的弱形式下，相同的整体回报 $G(\tau)$ 被用于加权轨迹中的所有动作，通过 $G(\tau)\sum_{t=0}^{T-1}\nabla_\theta \log \pi_\theta(A_t|S_t)$。但这并不真正合理：对于动作 $A_t$，回报 $G(\tau)$ 包含了在 $A_t$ <strong>之前</strong>收集到的奖励 $R_1, R_2, \ldots, R_t$。这些过去的奖励不可能是由 $A_t$ 导致的。它们的期望为零，只会给估计量增加方差。</p>
+<p>策略梯度定理的 <strong>reward-to-go 形式</strong>给出了一个&quot;更好&quot;的表达式：</p>
+$$
+\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta}\left[\sum_{t=0}^{T-1} G_t \nabla_\theta \log \pi_\theta(A_t|S_t)\right]
+$$<p>其中 $G_t$ 就是我们在第 3 章中一直使用的 $G_t$，即累积折扣奖励。</p>
+<p>两种形式都是有效的（它们产生相同的期望），因为过去的奖励对期望没有贡献，只对方差有贡献。这使得 reward-to-go 形式的噪声更小。</p>
+<p>这一改进给了我们 <strong>REINFORCE</strong> [Williams 1992]，本质上是将 SPG 中的 $G(\tau)$ 替换为 $G_t$：</p>
+<p><strong>算法 — REINFORCE</strong></p>
+<ol>
+<li>随机初始化策略参数 $\theta$</li>
+<li>对 iteration $= 1, \ldots, M$：
+<ol>
+<li>用 $\pi_\theta$ 收集 $N$ 条轨迹 $\{\tau_i\}_{i=1}^{N}$</li>
+<li>对轨迹 $\tau_i$：计算 $\forall t, G_t^{(i)} = \sum_{k=t}^{T_i-1}\gamma^{k-t} r_{k+1}^{(i)}$</li>
+<li>$\hat{g} = \frac{1}{N}\sum_{i=1}^{N}\sum_{t=0}^{T_i-1} G_t^{(i)} \nabla_\theta \log \pi_\theta(a_t^{(i)}|s_t^{(i)})$</li>
+<li>$\theta \leftarrow \theta + \alpha \hat{g}$</li>
+</ol>
+</li>
+</ol>
+<p>代码：<code>little-book-rl/algos/policy_based/reinforce.py</code></p>
+<h4 id="423-baseline-减法--vpg">4.2.3 Baseline 减法 — VPG<a hidden class="anchor" aria-hidden="true" href="#423-baseline-减法--vpg">#</a></h4>
+<p>虽然 REINFORCE 给出的估计比 SPG 方差更低，但仍然噪声大。一种常见的方差减小技术是从回报 $G_t$ 中减去一个 <strong>baseline</strong> $b(S_t)$：</p>
+$$
+\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta}\left[\sum_{t=0}^{T-1} \left(G_t - b(S_t)\right) \nabla_\theta \log \pi_\theta(A_t|S_t)\right]
+$$<p>只要 $b(S_t)$ 不依赖于 $A_t$，这不会改变期望，使得梯度估计量对任何 $b(S_t)$ 的选择都是无偏的。但方差依赖于 $b$，一个选择得当的 baseline 可以使估计量噪声更小。</p>
+<p>确实，考虑 $X = \pm 1$（等概率 $1/2$），$Y = 100 \pm 1$。我们要估计 $\mu = \mathbb{E}[XY]$。真实值为 $\mathbb{E}[XY] = \mathbb{E}[X]\mathbb{E}[Y] = 0$。朴素估计量 $\hat{\mu} = XY$ 取值为 $\pm 99$ 或 $\pm 101$，因此方差为 $\frac{1}{4}(99^2 + 101^2 + 99^2 + 101^2) = 10001$。如果改为考虑修正估计量 $\hat{\mu}_b = X(Y - b)$ 取 $b = 100$，它仍有零期望，但现在 $\hat{\mu}_b = X(Y - 100) = \pm 1$，因此方差仅为 $\frac{1}{4}(1 + 1 + 1 + 1) = 1$。</p>
+<p>实践中，优化两个估计量确实给出非常不同的轮廓。变量 $Y$ 具有大的均值（$100$）和小波动（$\pm 1$）。将 $Y$ 乘以中心化的变量 $X$，会把大均值放大为估计量中 $\pm 100$ 的摆动，尽管该均值并不包含所关心量的任何信息（它在期望中被 $\mathbb{E}[X] = 0$ 消除了）。在乘之前减去 $Y$ 的均值可以移除寄生摆动，只保留有用信号。类似的论证可以移植到策略梯度情形，其中 $X$ 扮演 $\nabla_\theta \log \pi_\theta(A_t|S_t)$（中心化的）的角色，$Y$ 扮演 $G_t$（均值大，较小的动作依赖波动）的角色。</p>
+<p>一个自然的选择是 $b(S_t) = V^{\pi_\theta}(S_t)$，即当前策略的价值函数：它代表在 $\pi_\theta$ 下从 $S_t$ 出发的平均回报。这给出：</p>
+$$
+\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta}\left[\sum_{t=0}^{T-1} \left(G_t - V^{\pi_\theta}(S_t)\right) \nabla_\theta \log \pi_\theta(A_t|S_t)\right]
+$$<p>即，我们按照动作比预期好多少来相应地增加其概率。我们常引入<strong>优势</strong>来指称这个量：</p>
+$$
+A_t = G_t - V^{\pi_\theta}(S_t)
+$$<p>它衡量动作 $A_t$ 比平均水平<strong>好多少</strong>。</p>
+<p>借助第 3 章，我们知道如何估计 $V^{\pi_\theta}$。因此我们引入第二个神经网络 $V_\phi$，与 $\pi_\theta$ 一起训练以估计当前策略的价值函数。策略网络常被称为 <strong>actor</strong>，价值网络被称为 <strong>critic</strong>，由此产生的算法家族称为 <strong>actor-critic</strong>。</p>
+<p>我们由此导出 <strong>Vanilla Policy Gradient</strong>（VPG）算法：</p>
+<p><strong>算法 — VPG</strong></p>
+<ol>
+<li>初始化策略参数 $\theta$ 和 critic 参数 $\phi$</li>
+<li>对 iteration $= 1, \ldots, M$：
+<ol>
+<li>用 $\pi_\theta$ 收集 $N$ 条轨迹 $\{\tau_i\}_{i=1}^{N}$</li>
+<li>对每条轨迹 $\tau_i$：
+<ul>
+<li>计算 $\forall t, G_t^{(i)} = \sum_{k=t}^{T_i-1}\gamma^{k-t} r_{k+1}^{(i)}$</li>
+<li>计算 $\forall t, A_t^{(i)} = G_t^{(i)} - V_\phi(s_t^{(i)})$</li>
+</ul>
+</li>
+<li>策略更新：$\theta \leftarrow \theta + \alpha \frac{1}{N}\sum_i\sum_t A_t^{(i)} \nabla_\theta \log \pi_\theta(a_t^{(i)}|s_t^{(i)})$</li>
+<li>Critic 更新：$\phi \leftarrow \phi - \beta \nabla_\phi \frac{1}{N}\sum_i\sum_t \frac{1}{2}\left(G_t^{(i)} - V_\phi(s_t^{(i)})\right)^2$</li>
+</ol>
+</li>
+</ol>
+<p>代码：<code>little-book-rl/algos/policy_based/vpg.py</code></p>
+<h4 id="424-广义优势估计">4.2.4 广义优势估计<a hidden class="anchor" aria-hidden="true" href="#424-广义优势估计">#</a></h4>
+<p>到目前为止，我们用 $A_t = G_t - V(S_t)$ 估计优势。这是无偏的（假设 $V$ 正确），但它继承了 $G_t$ 的高方差，$G_t$ 本身是长随机奖励和的单个 Monte Carlo 样本。</p>
+<p>我们可以像第 3 章从 MC 过渡到 TD 方法那样，通过使用 bootstrapped 回报估计来用一些方差换取偏差。1 步 TD 对优势的估计是：</p>
+$$
+A_t^{(1)} = R_{t+1} + \gamma V(S_{t+1}) - V(S_t) =: \delta_t
+$$<p>这正是 TD 误差。k 步估计是：</p>
+$$
+A_t^{(k)} = \sum_{l=0}^{k-1}\gamma^l R_{t+l+1} + \gamma^k V(S_{t+k}) - V(S_t)
+$$<p>随着 $k$ 增长到 $T - t$，我们恢复 Monte Carlo 优势 $G_t - V(S_t)$。小的 $k$ 给出低方差和高偏差（我们很信任 $V$），大的 $k$ 给出高方差和低偏差（我们很信任实际奖励）。</p>
+<p>正如我们在第 3.7 节中看到的 TD($\lambda$)，与其选一个 $k$，<strong>广义优势估计器</strong>（Generalized Advantage Estimator）[Schulman, Moritz, et al. 2016] 取所有 k 步估计的指数加权平均：</p>
+$$
+A_t^{\text{GAE}} = (1 - \lambda)\left(A_t^{(1)} + \lambda A_t^{(2)} + \lambda^2 A_t^{(3)} + \cdots\right) = \sum_{l=0}^{\infty}(\gamma\lambda)^l \delta_{t+l}
+$$<p>其中 $\delta_t = R_{t+1} + \gamma V(S_{t+1}) - V(S_t)$。$\gamma \in [0,1]$ 和 $\lambda \in [0,1]$ 都控制偏差—方差权衡：</p>
+<ul>
+<li>我们可以将 $\gamma$ 视为降低方差的方式：对所有未来奖励降权。$\gamma < 1$ 引入偏差。</li>
+<li>而 $\lambda < 1$ 仅在 $V$ 估计不准时引入偏差。</li>
+</ul>
+<p>实践中，$\lambda$ 通常设在 $0.95$ 左右，GAE 已成为现代策略梯度实现中的默认优势估计器。它可以通过对轨迹的一次反向遍历高效计算，使用递推关系：</p>
+$$
+A_t^{\text{GAE}} = \delta_t + \gamma\lambda A_{t+1}^{\text{GAE}}
+$$<p>在回合结束时 $A_T^{\text{GAE}} = 0$。</p>
+<p>这产生如下的 actor 更新：</p>
+$$
+\theta \leftarrow \theta + \alpha \frac{1}{N}\sum_i\sum_t A_t^{\text{GAE}(i)} \nabla_\theta \log \pi_\theta(a_t^{(i)}|s_t^{(i)})
+$$<p>与 VPG 唯一的区别是优势估计器。对于 critic，也常常切换到 $\lambda$-回报目标来降低方差。由于关系 $A_t^{\text{GAE}} = G_t^\lambda - V_\phi(S_t)$，$\lambda$-回报几乎免费可得：</p>
+$$
+\phi \leftarrow \phi - \beta \nabla_\phi \frac{1}{N}\sum_i\sum_t \frac{1}{2}\left(\text{sg}(A_t^{\text{GAE}(i)} + V_\phi(s_t^{(i)})) - V_\phi(s_t^{(i)})\right)^2
+$$<p>其中 $\text{sg}$ 表示 stop-gradient 算子：括号内的表达式用当前参数计算，但在微分时被视为常数。</p>
+<h4 id="425-spg-与-reinforce-与-vpg">4.2.5 SPG 与 REINFORCE 与 VPG<a hidden class="anchor" aria-hidden="true" href="#425-spg-与-reinforce-与-vpg">#</a></h4>
+<p>在 CartPole 上，我们比较三种算法。正如预期，表现：SPG &lt; REINFORCE &lt; VPG；相对跨运行方差：SPG &gt; REINFORCE &gt; VPG。</p>
+<p>与前面的 XY 例子类似，我们可以画策略梯度某一分量的估计。减去 baseline 确实使梯度估计更平滑，并产生与 XY 例子非常相似的图景。</p>
+<p>我们还可以通过在给定迭代处停下并对 4 种方法下的大量轨迹采样，直接评估梯度估计的方差：从 SPG 到带 GAE 的 VPG，我们看到方差逐步减小。注意每个估计的均值：前三种方法大致相同，因为它们是无偏的；而带 GAE 的 VPG 因 $\lambda < 1$ 引入的偏差而不同。</p>
+<h3 id="43-信任域方法">4.3 信任域方法<a hidden class="anchor" aria-hidden="true" href="#43-信任域方法">#</a></h3>
+<p>前面的策略梯度算法使用策略梯度定理获得 $\nabla_\theta J(\theta)$ 的估计量，然后应用梯度上升。信任域方法则从不同的起点出发：不直接对 $J$ 求导，而是考察候选新策略与当前策略之间的差值 $J(\theta) - J(\theta_{\text{old}})$，并发现它可以用仅依赖 $\pi_{\theta_{\text{old}}}$ 采样的轨迹来估计的代理 $L_{\theta_{\text{old}}}(\theta)$ 来近似。该代理仅在 $\theta_{\text{old}}$ 的邻域内准确，由此得名&quot;信任域&quot;：围绕 $\theta_{\text{old}}$ 我们信任代理的区域。</p>
+<p>这使得我们能从每批轨迹中榨取最大的价值，因为我们拥有了一个可以在多步上优化的显式目标，只要停留在信任域内。相比之下，策略梯度方法必须更保守：理论上没有理由在同一批数据上取多个梯度步，因为梯度估计量仅对产生数据的策略有效。</p>
+<pre tabindex="0"><code>策略梯度: θ₀ → θ₁ → θ₂ → θ₃
+          批次1 批次2 批次3
+
+信任域: θ₀=θ_old → θ₁ → θ₂ → ... → θ_K
+        1个批次, K步, 在信任域内
+</code></pre><h4 id="431-性能差分引理">4.3.1 性能差分引理<a hidden class="anchor" aria-hidden="true" href="#431-性能差分引理">#</a></h4>
+<p>起点是一个关联两个策略回报的精确恒等式。对任意策略 $\pi_\theta$ 和 $\pi_{\theta_{\text{old}}}$：</p>
+$$
+J(\theta) - J(\theta_{\text{old}}) = \frac{1}{1 - \gamma}\mathbb{E}_{s \sim d^{\pi_\theta}, a \sim \pi_\theta}\left[A^{\pi_{\theta_{\text{old}}}}(s, a)\right]
+$$<p>其中 $d^\pi(s)$ 是 $\pi$ 诱导的归一化状态访问分布 [Schulman, Levine, et al. 2015]。该公式表明 $\pi_\theta$ 与 $\pi_{\theta_{\text{old}}}$ 之间的性能差异可通过在新策略下评估旧 critic 来获得。因此，要让 $\pi_\theta$ 比 $\pi_{\theta_{\text{old}}}$ 更好，我们希望 $\pi_\theta$ 将质量放在<strong>在 $\pi_{\theta_{\text{old}}}$ 下</strong>具有正优势的动作上。</p>
+<p>这个恒等式是精确的，但还不是我们想要的：期望是对新策略的访问分布取的，我们不能在不实际用 $\pi_\theta$ 在环境中采样的情况下得到它，而问题的全部意义在于<strong>在</strong>新一轮采样之前选择 $\theta$。因此，我们将构建代理目标 $L_{\theta_{\text{old}}}(\theta) \approx J(\theta) - J(\theta_{\text{old}})$。</p>
+<p><strong>第一步：状态分布近似。</strong> 我们简单地将 $d^{\pi_\theta}$ 换成 $d^{\pi_{\theta_{\text{old}}}}$：</p>
+$$
+L_{\theta_{\text{old}}}(\theta) := \frac{1}{1 - \gamma}\mathbb{E}_{s \sim d^{\pi_{\theta_{\text{old}}}}, a \sim \pi_\theta}\left[A^{\pi_{\theta_{\text{old}}}}(s, a)\right]
+$$<p>该代理的近似误差随 $\pi_\theta$ 访问的状态与 $\pi_{\theta_{\text{old}}}$ 有多大差异而增长。因此，这一近似规定了围绕 $\pi_{\theta_{\text{old}}}$ 的<strong>信任域</strong>的存在。</p>
+<p><strong>第二步：重要性采样。</strong> 期望仍然要求从 $\pi_\theta$ 采样动作。我们使用相对于 $\pi_{\theta_{\text{old}}}$ 的重要性采样重写：</p>
+$$
+L_{\theta_{\text{old}}}(\theta) = \frac{1}{1 - \gamma}\mathbb{E}_{\substack{s \sim d^{\pi_{\theta_{\text{old}}}}\\ a \sim \pi_{\theta_{\text{old}}}}}\left[\frac{\pi_\theta(a|s)}{\pi_{\theta_{\text{old}}}(a|s)} A^{\pi_{\theta_{\text{old}}}}(s, a)\right]
+$$<p><strong>重要性采样提醒：</strong> 要在只能从分布 $q$ 采样时估计分布 $p$ 下的期望，使用恒等式 $\mathbb{E}_{x \sim p}[f(x)] = \mathbb{E}_{x \sim q}\left[\frac{p(x)}{q(x)}f(x)\right]$。比值 $p(x)/q(x)$ 修正了从 $q$ 而非 $p$ 采样引入的偏差。</p>
+<p>现在一切都可以从 $\pi_{\theta_{\text{old}}}$ 收集的一批轨迹中估计。</p>
+<p>只有当 $\pi_\theta$ 接近 $\pi_{\theta_{\text{old}}}$ 时我们才能信任 $L_{\theta_{\text{old}}}(\theta)$。确实，如果我们天真地将 $L_{\theta_{\text{old}}}(\theta)$ 最大化到收敛，很可能落到一个 $\theta$，对于它 $d^{\pi_\theta} \to d^{\pi_{\theta_{\text{old}}}}$ 的替换是不准确的，实际回报 $J(\theta)$ 甚至可能下降。</p>
+<p>这给出了约束问题：</p>
+$$
+\max_\theta L_{\theta_{\text{old}}}(\theta) \quad \text{s.t.} \quad \pi_\theta \text{ 接近 } \pi_{\theta_{\text{old}}}
+$$<p>即：</p>
+$$
+\max_\theta \mathbb{E}_{\substack{s \sim d^{\pi_{\theta_{\text{old}}}}\\ a \sim \pi_{\theta_{\text{old}}}}}\left[\frac{\pi_\theta(a|s)}{\pi_{\theta_{\text{old}}}(a|s)} A^{\pi_{\theta_{\text{old}}}}(s, a)\right] \quad \text{s.t.} \quad \pi_\theta \approx \pi_{\theta_{\text{old}}}
+$$<p>不同的接近度强制方式给出不同的算法。<strong>TRPO</strong> [Schulman, Levine, et al. 2015] 使用显式的 KL 约束 $\mathbb{E}_{s \sim d^{\pi_{\theta_{\text{old}}}}}[D_{KL}(\pi_{\theta_{\text{old}}} \| \pi_\theta)] \leq \delta$，用 KL 的二次近似的共轭梯度步求解。它有效但实现和规模化都很沉重。<strong>PPO</strong> [Schulman, Wolski, et al. 2017] 用一个简单得多的代理取代这一约束。</p>
+<h4 id="432-ppo">4.3.2 PPO<a hidden class="anchor" aria-hidden="true" href="#432-ppo">#</a></h4>
+<p>PPO 修改前述目标如下：</p>
+$$
+\mathcal{L}^{\text{CLIP}}(\theta) = \mathbb{E}_{\pi_{\theta_{\text{old}}}}\left[\min\left(\rho_t(\theta)\hat{A}_t, \text{clip}(\rho_t(\theta), 1 - \epsilon, 1 + \epsilon)\hat{A}_t\right)\right]
+$$<p>其中 $\rho_t(\theta) = \frac{\pi_\theta(A_t|S_t)}{\pi_{\theta_{\text{old}}}(A_t|S_t)}$ 是<strong>重要性比率</strong>，$\hat{A}_t$ 是优势估计器（通常是 GAE，见第 4.2.4 节），$\epsilon$ 是小常数（常用 $0.1$ 或 $0.2$），称为<strong>剪切参数</strong>。</p>
+<p>直觉是限制每个动作可以被推向目标方向的程度：</p>
+<ul>
+<li>若 $\hat{A}_t > 0$，我们想增加 $\pi_\theta(A_t|S_t)$，因此 $\rho_t$ 倾向增长。剪切将收益上限于 $\rho_t = 1 + \epsilon$：超过该值，梯度为零。</li>
+<li>若 $\hat{A}_t < 0$，我们想减少 $\pi_\theta(A_t|S_t)$，因此 $\rho_t$ 倾向收缩。剪切将损失下限于 $\rho_t = 1 - \epsilon$。</li>
+<li>两种情况下，当 $\rho_t$ 漂出信任域且与 $\hat{A}_t$ 的符号相反（例如 $\rho_t < 1 - \epsilon$ 且 $\hat{A}_t > 0$），min 选择未剪切项，因此梯度保持非零并将策略拉回。</li>
+</ul>
+<p>PPO 因此实现了一个软信任域：策略被柔和地阻止在任单一样本上移动太远。</p>
+<p>PPO 在同一批次上执行多次梯度步（通常约 5 个 epoch），每次复用相同数据。随着更新累积，比率开始触及剪切边界，这些样本上的梯度被置零，减慢 $\theta$ 与 $\theta_{\text{old}}$ 之间的漂移。算法其余结构与带 GAE 的 VPG 相同：</p>
+<p><strong>算法 — PPO</strong></p>
+<ol>
+<li>初始化策略参数 $\theta$ 和 critic 参数 $\phi$</li>
+<li>对 iteration $= 1, \ldots, M$：
+<ol>
+<li>用 $\pi_\theta$ 收集 $N$ 条轨迹 $\{\tau_i\}_{i=1}^{N}$</li>
+<li>对每条轨迹 $\tau_i$：用 $V_\phi$ 通过 GAE 计算 $\forall t, \hat{A}_t^{(i)}$</li>
+<li>设 $\theta_{\text{old}} \leftarrow \theta$ 并缓存 $\log \pi_{\theta_{\text{old}}}(a_t^{(i)}|s_t^{(i)})$</li>
+<li>对 epoch $= 1, \ldots, K$：
+<ul>
+<li>对大小为 $B$ 的每个小批量 $\mathcal{B}$：
+<ul>
+<li>$\rho_t^{(i)} \leftarrow \exp\left(\log \pi_\theta(a_t^{(i)}|s_t^{(i)}) - \log \pi_{\theta_{\text{old}}}(a_t^{(i)}|s_t^{(i)})\right)$</li>
+<li>策略更新：$\theta \leftarrow \theta + \alpha \nabla_\theta \frac{1}{|\mathcal{B}|}\sum_{(i,t)\in\mathcal{B}} \min\left(\rho_t^{(i)}\hat{A}_t^{(i)}, \text{clip}(\rho_t^{(i)}, 1-\epsilon, 1+\epsilon)\hat{A}_t^{(i)}\right)$</li>
+<li>Critic 更新：$\phi \leftarrow \phi - \beta \nabla_\phi \frac{1}{|\mathcal{B}|}\sum_{(i,t)\in\mathcal{B}} \frac{1}{2}\left(\text{sg}(\hat{A}_t^{(i)} + V_\phi(s_t^{(i)})) - V_\phi(s_t^{(i)})\right)^2$</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<p>代码：<code>little-book-rl/algos/policy_based/ppo.py</code></p>
+<p><strong>注记：</strong></p>
+<p>值得注意的是，PPO 的<strong>第一个</strong>梯度步（此时 $\rho_t = 1$ 处处成立）恢复了第 4.2.3 节带优势的 VPG 策略梯度，尽管推导是通过性能差分引理而非策略梯度定理进行的。</p>
+<p>此外，虽然我们可以复用由先前策略收集的同一批数据来更新当前策略，我们仍主要将 PPO 称为 on-policy 方法，因为代理目标仅对与产生数据的策略足够接近的策略有效。</p>
+<p>最后，细心的读者可能已经注意到，每次 PPO 迭代执行的梯度步数不是 $K$ 而是 $K \times \text{num\_minibatches}$：在每个 epoch，收集到的批次被随机打乱并分成小批量，每个小批量上执行一次梯度步。这使得每批次可以执行更多更新，剪切比率使其成为可能。</p>
+<p><strong>注记：</strong></p>
+<p>有很多特定于给定 PPO 代码库（或任何深度强化学习算法）的实现细节我们有意识略。几个值得注意的：</p>
+<ul>
+<li><strong>定义收集周期。</strong> 每次更新前应收集 $N$ 个完整回合还是 $T$ 个时间步？固定回合数更接近教科书定义，但每步更新的墙上时间成本随回合长度变化而波动。固定 $T$ 个时间步更常见，因为每次迭代有固定的计算预算，且与向量化环境更自然地配合，代价是需要在最后的（截断的）步上 bootstrapping $V(s_T)$。</li>
+<li><strong>终止与截断。</strong> 终止状态有 $V(s_T) = 0$，而时间限制截断需要用 critic 的估计 bootstrapping。一些实现将截断视为终止。</li>
+</ul>
+<p>本书补充材料中的 PPO 实现列出了此处伪代码与 CleanRL PPO 之间的差异。另见 Huang et al. (2022)，<em>The 37 Implementation Details of PPO</em>，一份全面的目录。</p>
+<p><strong>示例：Atari Breakout</strong></p>
+<p>与 DQN 类似，我们将 PPO 应用于 Atari Breakout 环境。监控策略 loss 提供的洞察很少，但策略的熵更有趣，因为它显示了策略变得多确定（从而指示它是否仍在演化）。</p>
+<h4 id="433-vpg-与-ppo">4.3.3 VPG 与 PPO<a hidden class="anchor" aria-hidden="true" href="#433-vpg-与-ppo">#</a></h4>
+<p>在 CartPole 上，我们比较 VPG 和 PPO 对复用同一批轨迹进行多次梯度步的鲁棒性。能够做到这一点的算法从每批中提取更多信息，因此数据效率更高。</p>
+<p>设置 $K = 1$（每批 1 个 epoch）时两者性能非常相似，因为如前所述，PPO 的第一个梯度步与 VPG 相同。然而，将 $K$ 从 1 提升到 16 时，PPO 收敛更快，而 VPG 则脆弱得多，甚至导致不可恢复的策略崩溃。</p>
+<p>换种说法，PPO 确保新策略的行为与先前策略相似。有人可能认为为 VPG 使用更小步长也能复用同一批数据，但这会在参数空间而非策略空间中控制漂移。代理目标的近似是用 $d^{\pi_\theta} \approx d^{\pi_{\theta_{\text{old}}}}$ 完成的，其有效性要求策略空间中的接近度，而参数空间中的接近度未必能保证这一点。</p>
+<p>PPO 通过对已经漂移太远的动作停止梯度，同时继续在批次其余部分取得学习进展，来限制策略空间中的漂移。</p>
+<hr>
+<h1 id="第三部分大规模强化学习">第三部分：大规模强化学习<a hidden class="anchor" aria-hidden="true" href="#第三部分大规模强化学习">#</a></h1>
+<h2 id="第-5-章强化学习--llm">第 5 章：强化学习 × LLM<a hidden class="anchor" aria-hidden="true" href="#第-5-章强化学习--llm">#</a></h2>
+<p>到目前为止，我们已在通用问题上构建了强化学习工具箱。本章将该工具箱应用于一个特定场景：LLM 训练。</p>
+<p>在该场景中，我们要训练的大语言模型（LLM）已经<strong>预训练</strong>了数万亿 token，是一个极强大的文本条件分布，我们称之为<strong>基座模型</strong>。在那一阶段，它编码了大量知识，但其行为非常难以预测和控制，使得这些知识难以利用。</p>
+<p>正因如此，自 2022 年末以来，LLM 领域的核心努力之一便是微调基座模型。最直接的选择是<strong>监督微调</strong>（Supervised Fine-Tuning，SFT），即收集期望行为的示例并训练模型去模仿它们。SFT 实现简单且某种程度上有效，但它需要示例。另一方面，强化学习不需要示例，只需要一个能对模型输出打分的奖励函数，让模型自行搜索得分高的行为。</p>
+<p>这比 SFT 更可取，因为强化学习可以学到从未被示例过的行为，如分解问题、考虑替代方案或检查自己的工作。此外，因为信号来自奖励而非固定的人类编写的目标，强化学习原则上可以将模型推到超越任何特定人类示例者的水平。</p>
+<p>到目前为止，已经出现了两代不同的 LLM 强化学习训练。</p>
+<p><strong>第一代：对齐（RLHF）。</strong> 第一波约在 2022 年，使用强化学习将基座模型转变为聊天机器人或助手。它首先训练一个能预测人类在两个模型输出之间的偏好的奖励模型，然后用该奖励通过强化学习微调基座模型，即强化那些导致高奖励序列的生成 token。这一 <strong>RLHF</strong>（Reinforcement Learning with Human Feedback，基于人类反馈的强化学习）方案非常有效，是 ChatGPT 等产品成功背后的原因。然而，事实证明强化学习本身对这类对齐过程并非严格必要。强化学习既受奖励模型可靠性的限制，也受其实际奖励内容的限制。预测人类偏好是一个相当浅的信号，主要由语气和风格决定。它没有给模型任何推理、规划或发展新能力的激励。</p>
+<p><strong>第二代：推理（RLVR）。</strong> 第二波始于 2024 年，使用强化学习在具有<strong>可验证奖励</strong>的环境中训练模型（Reinforcement Learning with Verifiable Rewards，RLVR）。最常见的设置是给模型数学问题，对其给出正确的数值答案进行奖励。这种训练设置的一个副产品是它教会模型推理并学习<strong>思维动作</strong>，如规划、分解问题、回溯或自我检查。这类可验证奖励在 STEM 任务上自然可得，其正确性可以机械检查，但对创意写作等开放式任务则极难构建。</p>
+<p>这一设置与 RLHF 的不同在于，奖励更值得优化：针对它的优化倾向于发展或重新激发推理能力，并且对奖励黑客更具鲁棒性。这使得 RLVR 的训练规模远大于 RLHF，通常可达预训练规模的相当比例（超过 10%）。</p>
+<p>本章剩余部分聚焦于 RLVR。</p>
+<h3 id="51-设定">5.1 设定<a hidden class="anchor" aria-hidden="true" href="#51-设定">#</a></h3>
+<p>一个提示 $x$ 从数据集 $\mathcal{D}$ 中采样。模型逐 token 生成一个回答 $y = (y_1, \ldots, y_T)$，直到它发出一个序列结束 token 或达到最大长度。</p>
+<ul>
+<li><strong>状态</strong>在步 $t$ 是提示与目前已生成的 token 的拼接：$S_t = (x, y_{<t})$</li>
+<li><strong>动作</strong>是下一个 token $A_t = y_t \in \mathcal{V}$，从词表中抽取</li>
+<li>在 RLVR 设定中，<strong>奖励</strong>是稀疏且终端的：一个验证器为完整回答打分并返回 $r(x, y) \in \mathbb{R}$</li>
+<li><strong>策略</strong> $\pi_\theta(A_t|S_t)$ 就是 LLM 本身：它给出动作（即下一个要生成的 token）上的分布</li>
+<li><strong>转移</strong>是确定性的拼接：$S_{t+1} = (S_t, A_t)$</li>
+</ul>
+<p>我们保留一个参考策略 $\pi_{\text{ref}}$，通常是开始时的 SFT 模型。大多数 LLM RL 目标包含一个 KL 惩罚 $\beta \cdot D_{KL}(\pi_\theta \| \pi_{\text{ref}})$ 来保持训练策略接近它。这个正则项防止策略坍缩为利用奖励却不产生可读文本的退化 token 分布。</p>
+<h3 id="52-从-ppo-到-grpo">5.2 从 PPO 到 GRPO<a hidden class="anchor" aria-hidden="true" href="#52-从-ppo-到-grpo">#</a></h3>
+<p>动作空间大且奖励稀疏、时间跨度长，像 DQN 这样的方法通常不适合，因此使用策略优化方法，特别是信任域方法。</p>
+<p>将 PPO 应用于前述设定，得到目标中包含逐 token 重要性比率和 GAE 优势（从习得的与策略一样大的 $V_\phi$ 计算）。这样的 critic 内存昂贵且难以训练，因为奖励稀疏且仅在相当长的轨迹末尾才可获得。</p>
+<p><strong>GRPO</strong>（Group Relative Policy Optimization，组相对策略优化）[Shao et al. 2024; DeepSeek-AI 2025] 不再使用 critic，而是针对同一提示多次采样，得到一组输出 $\{y_1, \ldots, y_G\}$。这组输出对应的奖励为 $R = \{R_1, \ldots, R_G\}$。每个回答的优势随后计算为 $\hat{A}_{i,t} = R_i - \text{mean}(R)$。</p>
+<p>将该优势代入 PPO 剪切代理并对组取平均，再加上逐 token 的 KL 惩罚，给出 GRPO 目标：</p>
+$$
+\mathcal{J}_{\text{GRPO}}(\theta) = \mathbb{E}_{\substack{x \sim \mathcal{D}\\ \{y_i\}_{i=1}^{G} \sim \pi_{\theta_{\text{old}}}(\cdot|x)}}\left[\frac{1}{G}\sum_{i=1}^{G}\frac{1}{|y_i|}\sum_{t=1}^{|y_i|}\left(\min\left(\rho_{i,t}(\theta)\hat{A}_i, \text{clip}(\rho_{i,t}(\theta), 1-\epsilon, 1+\epsilon)\hat{A}_i\right) - \beta D_{KL}(\pi_\theta \| \pi_{\text{ref}})\right)\right]
+$$<p>其中 $\rho_{i,t}(\theta) = \frac{\pi_\theta(y_{i,t}|x, y_{i,<t})}{\pi_{\theta_{\text{old}}}(y_{i,t}|x, y_{i,<t})}$。因此 GRPO 不再是 actor-critic 方法，但仍然是信任域方法。</p>
+<p>虽然 GRPO 是在 LLM 强化学习的背景下发展出来的，它是一个通用的强化学习算法，可应用于满足以下要求的任何环境：(1) 仅有终端奖励可用，(2) 能够从相同的起始状态启动多次采样。</p>
+<h3 id="53-超越-grpo">5.3 超越 GRPO<a hidden class="anchor" aria-hidden="true" href="#53-超越-grpo">#</a></h3>
+<p>从 GRPO 出发，已有若干观察和改进被提出。</p>
+<p><strong>新能力？</strong> 一些研究表明 RLVR 仅引出基座模型中已经存在的能力。Yue et al. (2025) 展示了 RL 仅提高 pass@1 分数而不提高 pass@8 分数的设置，表明 RL 只是学会了更好地采样模型中已经存在的答案。这根本不是共识，因为后续工作表明通过持续的 RL 训练和多样化的任务混合，模型在大 $k$ 的 pass@$k$ 上确实超越了其基座版本 [Liu et al. 2025; Cursor Research 2026]。</p>
+<p><strong>高熵 token。</strong> RLVR 训练主要影响高熵 token（模型不确定的 token）[Wang et al. 2025]。这些通常代表推理路径中的分叉 token，如&quot;因此&quot;、&ldquo;也许&quot;或&quot;然而&rdquo;。已提出不同策略来进一步放大 RL 对这些 token 的影响。大多在于提高上剪切比率以允许对这些 token 更激进的更新（DAPO、JustRL、Lite-PPO、MiniRL）。其他策略限制对这些 token 的更新。这些策略也有助于减缓策略的熵下降。</p>
+<p><strong>长度归一化。</strong> 原始 GRPO 目标用轨迹长度对每个轨迹梯度降权（$\frac{1}{|y_i|}$），从而在各轨迹间对每个 token 等权。一些人（DAPO、Dr. GRPO）认为这是从监督学习带来的错误，在这里没有理由存在，因为它使答案偏向较短的正面轨迹或较长的负面轨迹。其他人认为这是一个有用的偏差，可以促进长答案，从而鼓励推理链的出现。</p>
+<p><strong>奖励塑形。</strong> 一条活跃的研究路线引入了显式的与长度相关的奖励项，其动机是观察到推理模型即使在简单提示上也倾向于过度扩展其思维链 [Chen et al. 2025]。最简单的方案对回答长度施加常数惩罚。过早或过强地施加此类惩罚倾向于坍缩探索和准确率。更精细的方案如 Cursor Composer 2 使长度惩罚适应任务难度，迫使模型在简单提示上简洁，但在问题需要时可以思考更长时间。</p>
+<p><strong>动态采样。</strong> 一些设置（DAPO、INTELLECT-3）确保训练提示产生有用的学习信号。这可以在批次内完成（过滤掉所有 rollout 全对或全错的提示），或在更长的时间跨度上完成（课程式采样，逐步倾向于更难的提示）。</p>
+<p><strong>序列级目标。</strong> 由于仅在回合最末尾获得一次奖励，MDP 可以在序列级重新表述：</p>
+$$
+\mathcal{J}_{\text{GRPO,seq}}(\theta) = \mathbb{E}_{\substack{x \sim \mathcal{D}\\ \{y_i\}_{i=1}^{G} \sim \pi_{\theta_{\text{old}}}(\cdot|x)}}\left[\frac{1}{G}\sum_{i=1}^{G}\min\left(s_i(\theta)\hat{A}_i, \text{clip}(s_i(\theta), 1-\epsilon, 1+\epsilon)\hat{A}_i\right)\right]
+$$<p>即不将每个生成的 token 视为动作，而是将整个序列的生成视为单个动作。一条轨迹因此由一次转移组成，有一个状态 $x$（提示）和一个动作（完整回答 $y$）以及奖励。重要性比率为：</p>
+$$
+s_i(\theta) = \frac{\pi_\theta(y_i|x)}{\pi_{\theta_{\text{old}}}(y_i|x)} = \prod_t \rho_{i,t}(\theta)
+$$<p>这是有效的选择，但实践中并不直接如此使用，因为序列级重要性比率的方差随 $|y_i|$ 乘法增长，容易不稳定，使剪切范围 $[1-\epsilon, 1+\epsilon]$ 难以在不同长度的 rollout 间校准。由此出发：</p>
+<ul>
+<li>Zheng et al. (2025) 表明使用逐 token 级目标实际上是在 $\theta \approx \theta_{\text{old}}$ 时有效的序列级目标的近似。他们认为序列级目标对 RLVR 更具原则性。例如，在序列级目标下，（初始）状态分布对任何策略都是相同的，因为它仅依赖于数据集，因此底层的信任域近似 $d^{\pi_\theta} \approx d^{\pi_{\theta_{\text{old}}}}$ 变得精确而非近似。</li>
+<li>GSPO（以及可能的 DeepSeek-R1）优化序列级目标，但用长度归一化版本替代重要性比率以缓解上述方差问题：</li>
+</ul>
+$$
+s_i(\theta) = \left(\frac{\pi_\theta(y_i|x)}{\pi_{\theta_{\text{old}}}(y_i|x)}\right)^{1/|y_i|}
+$$<h3 id="54-强化学习基础设施">5.4 强化学习基础设施<a hidden class="anchor" aria-hidden="true" href="#54-强化学习基础设施">#</a></h3>
+<p>虽然 GRPO 的伪代码不到 30 行，但实现高效的 RLVR 训练循环是一项庞大的系统工程工作 [Team Olmo et al. 2025; Prime Intellect Team et al. 2025]。</p>
+<p>它依赖两个主要组件：</p>
+<ul>
+<li><strong>训练器</strong>，消费经验批次并运行 GRPO（或其他算法）来更新策略权重。</li>
+<li><strong>推理引擎</strong>，通过执行策略在环境中收集 rollout。它可以涉及工具使用（如网络请求）或代码执行。</li>
+</ul>
+<p>每个组件通常在多个互联的 GPU 节点上运行。这一过程因此混合了两种截然不同的工作负载：训练（计算密集型）和推理（内存带宽密集型），各自使用不同的框架（Megatron 或 TorchTitan vs. vLLM 或 SGLang）。两者必须通信并协调调度，以最小化任一侧的空闲时间。另一个困难是随着训练推进，策略倾向于生成更长的 rollout（更长的推理链、更多的工具调用……），这使得推理由于注意力在序列长度上的二次代价而成比例地变得更昂贵。</p>
+<pre tabindex="0"><code>Trainer                   Inference engine
+compute-bound             memory-bandwidth-bound
+Megatron, TorchTitan      vLLM, SGLang
+        ← 更新权重 →
+        ← 一批 rollout →
+</code></pre><p>推理端分配的 GPU 数量是训练器的数倍（例如 3:1 比例）。</p>
+<p>可以实施多种优化来提高整体硬件利用率：</p>
+<ul>
+<li><strong>异步训练与推理。</strong> 两个组件并行运行而不互相等待。通常，推理引擎收集完一批 rollout 后，不会等待来自该批的更新权重再开始收集下一批。这使得收集的 rollout 是用更旧的策略生成的，因此引入了 off-policyness。</li>
+<li><strong>连续批处理。</strong> 同一批中不同 rollout 之间存在大量差异（回答长度、工具使用……），因此大量时间可能浪费在等待最长 rollout 完成再开始下一批上。连续批处理在一个 rollout 槽完成后立即重新填充。</li>
+<li><strong>飞行中权重更新。</strong> 该技术使推理引擎持续向训练器轮询新权重，从而在可用时立即使用最新策略。这导致单个 rollout 可能由多个策略生成，但某种意义上限制了 off-policyness。</li>
+</ul>
+<p>这些优化在硬件效率和算法忠实度（特别是 off-policyness）之间形成权衡。</p>
+<p>另一个需要考虑的因素是训练和推理引擎之间的不匹配。Mixture Of Experts（MoE）的存在加剧了这一点，因为轻微的数字差异可能将 token 路由到不同的专家，进一步增大训练—推理不匹配。rollout 策略被记为 $\mu_\theta$，虽使用与训练策略 $\pi_\theta$ 相同的权重，但产生不同的输出，这会使梯度估计量有偏。一种修复方法 [F. Yao et al. 2025] 是将此差异纳入另一个重要性采样比率：</p>
+$$
+\frac{\pi_{\theta_{\text{old}}}(y_t|x, y_{<t})}{\mu_{\theta_{\text{old}}}(y_t|x, y_{<t})}
+$$<p>这导致全局重要性采样比率：</p>
+$$
+\rho_t(\theta) = \frac{\pi_\theta(y_t|x, y_{<t})}{\mu_{\theta_{\text{old}}}(y_t|x, y_{<t})} = \frac{\pi_\theta(y_t|x, y_{<t})}{\pi_{\theta_{\text{old}}}(y_t|x, y_{<t})} \cdot \frac{\pi_{\theta_{\text{old}}}(y_t|x, y_{<t})}{\mu_{\theta_{\text{old}}}(y_t|x, y_{<t})}
+$$<p>该比率修正了<strong>动作选择的不匹配</strong>：第一个比率修正了我们执行多次更新因此已偏离旧策略这一事实（在第 4.3.2 节推导），第二个修正了训练—推理不匹配。现在期望是在 rollout 策略 $\mu_{\theta_{\text{old}}}$ 下取的，我们用 $\rho_t(\theta)$ 进行修正。</p>
+<h3 id="55-模糊-sft-与-rl-的界限">5.5 模糊 SFT 与 RL 的界限<a hidden class="anchor" aria-hidden="true" href="#55-模糊-sft-与-rl-的界限">#</a></h3>
+<p>同时，一些方法提出模糊 SFT 与 RL 的界限以利用两者的优势。确实，RL 的一个主要优势是它执行 on-policy 训练，即从它实际遇到的情况中学习，而不是从专家或教师遇到的情况中学习。这更加鲁棒（因为学生在推理时很可能偏离专家的情况）并实现了<strong>接地</strong> [Carta et al. 2023]。但 RL 提供稀疏的学习信号。另一方面，SFT 提供稠密的学习信号但执行 off-policy 训练。</p>
+<p><strong>On-Policy Distillation</strong> [Lu et al. 2025]，可以视为 <strong>DAgger</strong> [Ross et al. 2011] 在 LLM 上下文中的逐 token 版本，从学生模型采样情况并用教师模型在这些情况下提供目标。因此它结合了 on-policy 训练和稠密学习信号的优点。</p>
+<pre tabindex="0"><code>Student π_θ    →  1. on-policy rollout, s ∼ π_θ
+Teacher π_T    →  2. dense supervision, ∇_θ KL(π_T(·|s) || π_θ(·|s))
+</code></pre><p>多项研究表明 SFT 倾向于导致记忆而 RL 倾向于泛化 [Chu et al. 2025; Shenfeld et al. 2025]。<strong>DFT</strong>（Dynamic Fine-Tuning，[Wu et al. 2026]）可能通过将 SFT 目标重写为策略梯度目标提供了一个解释：</p>
+$$
+\nabla_\theta \mathcal{J}_{\text{SFT}}(\theta) = \mathbb{E}_{x \sim \mathcal{D}, y \sim \pi_\theta(\cdot|x)}\left[w(y|x)\nabla_\theta \log \pi_\theta(y|x) r(x, y)\right]
+$$<p>其中 $w(y|x) = \frac{1}{\pi_\theta(y|x)}$，$r(x, y) = \mathbb{I}\{y = y^*\}$。</p>
+<p>因此 SFT 可以被视为策略梯度，其奖励在模型输出匹配目标时为 1，否则为 0，并用一个标量加权，该标量放大对低概率目标的更新并使模型偏向记忆特定的 $(x, y^*)$ 对而非学习可泛化的策略。</p>
+<hr>
+<h2 id="第-6-章alphago-zero">第 6 章：AlphaGo Zero<a hidden class="anchor" aria-hidden="true" href="#第-6-章alphago-zero">#</a></h2>
+<p>本章旨在通过贯穿全书的概念棱镜，对著名的 AlphaGo Zero 算法进行高层概述。你会发现 AlphaGo Zero 的成分很熟悉，但组合方式与我们之前在基于价值或基于策略家族的任何算法中看到的都相当不同。</p>
+<h3 id="61-主要思想">6.1 主要思想<a hidden class="anchor" aria-hidden="true" href="#61-主要思想">#</a></h3>
+<p>AlphaGo Zero [Silver et al. 2017] 可以看作一种<strong>策略迭代</strong>形式与<strong>基于模型的方法</strong>的结合。在训练期间，它在两个阶段之间交替：</p>
+<ul>
+<li><strong>改进：</strong> 不是按照当前策略行动，而是按照其改进后的版本行动。这一改进通过<strong>规划</strong>来完成——在环境中进行搜索，从而利用环境的已知动力学（围棋的硬编码规则）。</li>
+<li><strong>评估：</strong> 将当前策略和价值函数拟合到使用改进后的策略收集到的经验上。</li>
+</ul>
+<p>它依赖神经网络来表示策略 $\pi_\theta$ 和价值函数 $V_\phi$。</p>
+<p>AlphaGo Zero 的一个特别引人注目的方面是训练通过<strong>自我对弈</strong>完成：智能体与自身的另一版本对弈。这意味着不需要任何人类数据来训练智能体，它可以从零开始通过自我对弈学习。</p>
+<h3 id="62-改进">6.2 改进<a hidden class="anchor" aria-hidden="true" href="#62-改进">#</a></h3>
+<p>AlphaGo Zero 的改进步是在智能体每次需要选择动作时进行的，而非像传统策略迭代那样在回合结束时全局进行。</p>
+<p>考虑智能体需要行动的状态 $s_0$，目标是找到按照当前策略 $\pi_\theta$ 的改进版本的动作 $a$。</p>
+<p>这通过从 $s_0$ 开始遍历 Bellman 备份图来完成。AlphaGo Zero 并非穷举遍历，而是增长一棵部分树，将计算集中在当前 $\pi_\theta$ 和 $V_\phi$ 下看起来有希望的区域。</p>
+<pre tabindex="0"><code>         s₀
+    /    |    \
+  V_φ  ...     ...
+
+迭代 k → 迭代 k+1 → 多次迭代后
+</code></pre><p>单次改进步通过从 $s_0$ 开始的重复遍历增长一棵部分树。每次遍历（红色）遵循权衡探索与利用的选择规则。它扩展树的一个节点，并从叶节点的 bootstrap $V_\phi$ 开始沿其走过的路径备份统计信息。最有希望的走法因此被最密集地探索。这是 MCTS rollout 的修改版本。</p>
+<p>在固定遍历预算后，根节点的访问计数集中在最有希望的动作上，定义了 $s_0$ 处的改进策略，智能体从中采样其动作。</p>
+<p>我们可以将此改进步视为用树近似 Bellman 最优算子 [Grill et al. 2020]：</p>
+$$
+V_\phi(s_0) \leftarrow \max_a \mathbb{E}\left[r(s_0, a, s') + \gamma V_\phi(s')\right]
+$$<p>并用策略作为先验来聚焦搜索、使其可处理。</p>
+<p>更直观地，可以将基座策略 $\pi_\theta$ 视为一种<strong>直觉</strong>策略，搜索则视为在脑中展开和模拟可能的未来的&quot;思考&quot;过程。</p>
+<pre tabindex="0"><code>s₀ → [搜索] → z = +1, μ = improve(π|s₀)
+</code></pre><p>从状态 $s_t$ 开始的每次动作选择都是该状态处内部搜索的输出。从一个改进步到下一个，树可以部分复用。</p>
+<h3 id="63-评估">6.3 评估<a hidden class="anchor" aria-hidden="true" href="#63-评估">#</a></h3>
+<p>一旦通过按照改进策略行动收集了经验并收集了奖励 $z$，评估阶段便开始。</p>
+<p>价值函数被拟合以评估改进后的策略，使用 MC 评估：</p>
+$$
+\mathcal{L}_V(\phi) = \sum_s \left(V_\phi(s) - z\right)^2
+$$<p>基座策略使用行为克隆 / SFT 训练以复现改进后的策略：</p>
+$$
+\mathcal{L}_\pi(\theta) = -\sum_s \sum_a \mu(a|s) \log \pi_\theta(a|s)
+$$<p>基座策略 $\pi$ 可以看作快速的直觉 System 1，搜索改进后的策略 $\mu$ 看作缓慢的深思熟虑的 System 2。评估阶段将 System 2 蒸馏回 System 1。</p>
+<h3 id="64-自我对弈">6.4 自我对弈<a hidden class="anchor" aria-hidden="true" href="#64-自我对弈">#</a></h3>
+<p>因为围棋是双人游戏，智能体需要一个对手进行对弈以收集经验。AlphaGo Zero 通过与自身的另一版本对弈使用自我对弈。这也具有智能体总是面对与自身水平相当的对手的好处，提供了某种课程学习。</p>
+<p>注意这种自我对弈不会退化为次优策略：</p>
+<ul>
+<li>目标是有真实依据而非自指的：回归针对搜索改进后的策略和真实游戏结果，而非网络自身的预测。</li>
+<li>双人零和完美信息结构确保一方的任何可被利用的弱点都会被对称对手惩罚。</li>
+</ul>
+<p>它反而倾向于收敛到游戏的唯一 minimax 均衡。</p>
+<h3 id="65-讨论">6.5 讨论<a hidden class="anchor" aria-hidden="true" href="#65-讨论">#</a></h3>
+<p>在测试时，AlphaGo Zero 的行动方式与训练时相同，即它不是直接使用其策略选择动作，而是执行上述 MCTS 式改进步来选择动作。这可以看作一种<strong>测试时计算</strong>的形式。</p>
+<p>使用基座策略（&ldquo;Raw Network&rdquo;）远不如使用搜索改进后的策略（&ldquo;AlphaGo Zero&rdquo;）有效，它在超过 99.99% 的情况下输给改进后的版本 [Silver et al. 2017]。</p>
+<p>因此，AlphaGo Zero 方案（命名为 AlphaZero）非常强大，但它依赖特定设置：已知或可学习的动力学、可处理的行动空间，以及廉价的模拟 rollout。</p>
+<p>当这些条件满足时，它的迁移效果非常好（AlphaTensor、AlphaDev、AlphaProof、Aristotle），但远非适用于任意设置的即插即用方案。例如，将其应用于 LLM 训练有强力推动，但迄今尚无明确的公开成功 [S. Yao et al. 2023; Hao et al. 2023]。</p>
+<hr>
+<h2 id="总结">总结<a hidden class="anchor" aria-hidden="true" href="#总结">#</a></h2>
+<h3 id="本书概览">本书概览<a hidden class="anchor" aria-hidden="true" href="#本书概览">#</a></h3>
+<p>在一些定义之后（第 1 章），我们按方法试图学习什么进行了组织（第 2 章）。在基于价值的家族中（第 3 章），我们看到了遍历同一 Bellman 备份图的不同方式，由两个问题参数化：<strong>多深</strong>和<strong>多宽</strong>。在基于策略的家族中（第 4 章），我们尝试以低方差估计策略梯度，以及如何安全地在每批经验上取不止一步。</p>
+<p>最后，我们考察了强化学习方法在两个流行实例中的应用（第 5 章、第 6 章），并尝试将它们与我们在前几章建立的概念联系起来。</p>
+<h3 id="反复出现的模式">反复出现的模式<a hidden class="anchor" aria-hidden="true" href="#反复出现的模式">#</a></h3>
+<p>在结束本书时，值得提及几个跨章节多次浮现的模式。</p>
+<p><strong>信用分配。</strong> 每种强化学习算法都提供了一种将信用跨时间分配的方式：TD 中的 bootstrapping、MC 中的回报、策略优化中的策略梯度定理。</p>
+<p><strong>偏差与方差。</strong> 它们出现在 MC 与 TD 的选择中、n 步回报的深度中、GAE 的 $\lambda$ 中、PPO 的重要性比率中、GRPO 的组 baseline 中。强化学习中的每个估计量都面临这一权衡。</p>
+<p><strong>数据分布在移动。</strong> 这就是从根本上将强化学习与监督学习分开的东西。智能体生成自己的训练数据，任何更新都会改变它接下来将看到的数据。信任域这样的设计选择管理这种漂移。</p>
+<p><strong>On-policy 与 off-policy。</strong> 相对于当前策略，数据有多陈旧？Q-learning 通过解耦行为策略和目标策略容忍任意的陈旧性，而 PPO 和 GRPO 使用信任域。这对现代强化学习基础设施有实际的限制。</p>
+<h3 id="本书未涵盖的内容">本书未涵盖的内容<a hidden class="anchor" aria-hidden="true" href="#本书未涵盖的内容">#</a></h3>
+<p>强化学习中许多活跃领域本书未涉及，包括：</p>
+<ul>
+<li><strong>离线 RL：</strong> 从固定数据集中学习策略而不进行进一步交互（CQL、IQL、行为克隆基线）</li>
+<li><strong>确定性策略梯度：</strong> DDPG、TD3、SAC，以及现代机器人背后的 off-policy actor-critic 工作线</li>
+<li><strong>基于模型的 RL：</strong> Dreamer、MuZero、PlaNet，以及用于规划的学习世界模型</li>
+<li><strong>探索：</strong> 多臂赌博机、内在动机（RND、ICM）、Thompson 采样、后验采样……</li>
+<li><strong>多智能体 RL：</strong> 一般和博弈、均衡概念、对手建模</li>
+<li><strong>逆向 RL：</strong> 从示例中恢复奖励</li>
+<li><strong>分层 RL：</strong> options、子目标、时间抽象</li>
+</ul>
+<h3 id="深入学习">深入学习<a hidden class="anchor" aria-hidden="true" href="#深入学习">#</a></h3>
+<p>有许多资源可深入了解 RL。在本书的引用中，你尤其可以找到：</p>
+<ul>
+<li><em>Reinforcement Learning: An Introduction</em>，Sutton and Barto [Sutton et al. 2018]，经典理论的权威参考</li>
+<li><em>Spinning Up in Deep RL</em>，[Achiam 2018]，提供带有整洁 PyTorch 实现的深度 RL 精选入门。可配合更新的 <em>CleanRL</em> [Huang et al. 2022] 以及 <em>PufferLib</em> [Suarez 2024] 使用，后者使用高度优化的 C 向量化环境，实现 RL 算法的快速迭代</li>
+</ul>
+<p>你也可以查看：</p>
+<ul>
+<li>RL 讲座系列 [Silver 2015]、[Levine 2023] 和 [Abbeel 2021]</li>
+<li>Lilian Weng 的博客 [Weng 2018]，一个非常棒的资源，覆盖 RL 主题（及更多），对每个主题深入探讨</li>
+<li><em>The RLHF Book</em>，[Lambert 2024]，对语言模型后训练的详尽参考</li>
+</ul>
+<h2 id="相关材料">相关材料<a hidden class="anchor" aria-hidden="true" href="#相关材料">#</a></h2>
+<ul>
+<li>算法实现：<a href="https://github.com/alxndrTL/little-book-rl/tree/main/algos">https://github.com/alxndrTL/little-book-rl/tree/main/algos</a></li>
+<li>补充材料：<a href="https://github.com/alxndrTL/little-book-rl/tree/main/supplementary">https://github.com/alxndrTL/little-book-rl/tree/main/supplementary</a></li>
+</ul>
+
+
+  </div><div class="post-markdown-link">
+  <a href="/posts/the-little-book-of-reinforcement-learning/index.md" rel="alternate" type="text/markdown">[Markdown]</a>
+</div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/reinforcement-learning/">Reinforcement Learning</a></li>
+      <li><a href="http://localhost:1313/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">强化学习</a></li>
+      <li><a href="http://localhost:1313/tags/%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91/">中文翻译</a></li>
+      <li><a href="http://localhost:1313/tags/mdp/">MDP</a></li>
+      <li><a href="http://localhost:1313/tags/policy-gradient/">Policy Gradient</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="next" href="http://localhost:1313/posts/qwen36-27b-dual-rtx-5090-vllm-sglang/">
+    <span class="title">Next »</span>
+    <span>双 RTX 5090 部署 Qwen3.6-27B：vLLM 与 SGLang 实战对比</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">SeedMind</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    window.onscroll = function () {
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
+        } else {
+            toplink.classList.add("hidden");
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

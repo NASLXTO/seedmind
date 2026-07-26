@@ -2,9 +2,9 @@ book.pdf
 pdf_text.txt
 
 # Hugo generated output and build cache
-/public/
-/resources/
-/.hugo_build.lock
+#/public/
+#/resources/
+#/.hugo_build.lock
 
 # Local editor and OS files
 .claude/settings.local.json
