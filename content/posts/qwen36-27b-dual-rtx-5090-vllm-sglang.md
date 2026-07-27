@@ -5,7 +5,7 @@ draft: true
 description: "记录使用两张 RTX 5090，通过 vLLM 和 SGLang 在本地部署 Qwen3.6-27B 的完整过程与性能对比。"
 summary: "记录双 RTX 5090 部署 Qwen3.6-27B 的环境配置、服务启动、性能测试与问题排查。"
 categories:
-  - LLM 部署
+  - llm-deployment
 tags:
   - Qwen3.6
   - RTX 5090
