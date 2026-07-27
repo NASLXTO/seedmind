@@ -16,7 +16,7 @@
       <description>《The Little Book of Reinforcement Learning》中文翻译项目，介绍强化学习基础与应用算法。</description>
     </item>
     <item>
-      <title>双 RTX 5090 部署 Qwen3.6-27B：vLLM 与 SGLang 实战对比</title>
+      <title>双 RTX 5090 部署 Qwen3.6-27B：vLLM 与 SGLang 对比</title>
       <link>http://localhost:1313/posts/qwen36-27b-dual-rtx-5090-vllm-sglang/</link>
       <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/qwen36-27b-dual-rtx-5090-vllm-sglang/</guid>

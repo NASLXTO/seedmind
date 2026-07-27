@@ -5,10 +5,7 @@
     <loc>http://localhost:1313/posts/the-little-book-of-reinforcement-learning/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/</loc>
-    <lastmod>2026-07-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/categories/llm-%E9%83%A8%E7%BD%B2/</loc>
+    <loc>http://localhost:1313/categories/llm-deployment/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/mdp/</loc>
@@ -47,7 +44,7 @@
     <loc>http://localhost:1313/posts/qwen36-27b-dual-rtx-5090-vllm-sglang/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/</loc>
+    <loc>http://localhost:1313/categories/reinforcement-learning/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/</loc>
@@ -62,10 +59,8 @@
     <loc>http://localhost:1313/posts/hello-world/</loc>
     <lastmod>2026-07-25T00:06:12+08:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/llm-deployment/</loc>
+    <loc>http://localhost:1313/categories/llm-%E9%83%A8%E7%BD%B2/</loc>
   </url><url>
     <loc>http://localhost:1313/about/</loc>
-  </url><url>
-    <loc>http://localhost:1313/categories/reinforcement-learning/</loc>
   </url>
 </urlset>
