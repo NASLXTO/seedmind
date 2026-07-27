@@ -2,32 +2,25 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Categories on SeedMind</title>
-    <link>http://localhost:1313/categories/</link>
+    <link>https://seedmind.dev/categories/</link>
     <description>Recent content in Categories on SeedMind</description>
     <generator>Hugo</generator>
     <language>zh-cn</language>
     <lastBuildDate>Sun, 26 Jul 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/categories/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://seedmind.dev/categories/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>LLM 部署</title>
-      <link>http://localhost:1313/categories/llm-deployment/</link>
+      <link>https://seedmind.dev/categories/llm-deployment/</link>
       <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/categories/llm-deployment/</guid>
+      <guid>https://seedmind.dev/categories/llm-deployment/</guid>
       <description>记录大语言模型的本地部署、推理服务、性能优化与运维实践。</description>
     </item>
     <item>
       <title>强化学习</title>
-      <link>http://localhost:1313/categories/reinforcement-learning/</link>
+      <link>https://seedmind.dev/categories/reinforcement-learning/</link>
       <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/categories/reinforcement-learning/</guid>
+      <guid>https://seedmind.dev/categories/reinforcement-learning/</guid>
       <description>记录强化学习基础、算法、理论推导与实践。</description>
-    </item>
-    <item>
-      <title>LLM 部署</title>
-      <link>http://localhost:1313/categories/llm-%E9%83%A8%E7%BD%B2/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/categories/llm-%E9%83%A8%E7%BD%B2/</guid>
-      <description></description>
     </item>
   </channel>
 </rss>

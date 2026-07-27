@@ -2,17 +2,17 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>MDP on SeedMind</title>
-    <link>http://localhost:1313/tags/mdp/</link>
+    <link>https://seedmind.dev/tags/mdp/</link>
     <description>Recent content in MDP on SeedMind</description>
     <generator>Hugo</generator>
     <language>zh-cn</language>
     <lastBuildDate>Sun, 26 Jul 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/mdp/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://seedmind.dev/tags/mdp/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>《The Little Book of Reinforcement Learning》中文版</title>
-      <link>http://localhost:1313/posts/the-little-book-of-reinforcement-learning/</link>
+      <link>https://seedmind.dev/posts/the-little-book-of-reinforcement-learning/</link>
       <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/the-little-book-of-reinforcement-learning/</guid>
+      <guid>https://seedmind.dev/posts/the-little-book-of-reinforcement-learning/</guid>
       <description>《The Little Book of Reinforcement Learning》中文翻译项目，介绍强化学习基础与应用算法。</description>
     </item>
   </channel>

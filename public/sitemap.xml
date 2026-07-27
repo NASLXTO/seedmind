@@ -2,68 +2,60 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/posts/the-little-book-of-reinforcement-learning/</loc>
+    <loc>https://seedmind.dev/posts/the-little-book-of-reinforcement-learning/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/</loc>
+    <loc>https://seedmind.dev/categories/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/llm-deployment/</loc>
+    <loc>https://seedmind.dev/categories/llm-deployment/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/mdp/</loc>
+    <loc>https://seedmind.dev/tags/mdp/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/policy-gradient/</loc>
+    <loc>https://seedmind.dev/tags/policy-gradient/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/</loc>
+    <loc>https://seedmind.dev/posts/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/qwen3.6/</loc>
+    <loc>https://seedmind.dev/tags/qwen3.6/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/reinforcement-learning/</loc>
+    <loc>https://seedmind.dev/tags/reinforcement-learning/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/rtx-5090/</loc>
+    <loc>https://seedmind.dev/tags/rtx-5090/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/</loc>
+    <loc>https://seedmind.dev/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/sglang/</loc>
+    <loc>https://seedmind.dev/tags/sglang/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/</loc>
+    <loc>https://seedmind.dev/tags/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/vllm/</loc>
+    <loc>https://seedmind.dev/tags/vllm/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91/</loc>
+    <loc>https://seedmind.dev/tags/%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/qwen36-27b-dual-rtx-5090-vllm-sglang/</loc>
+    <loc>https://seedmind.dev/posts/qwen36-27b-dual-rtx-5090-vllm-sglang/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/reinforcement-learning/</loc>
+    <loc>https://seedmind.dev/categories/reinforcement-learning/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/</loc>
+    <loc>https://seedmind.dev/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/</loc>
+    <loc>https://seedmind.dev/tags/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/</loc>
     <lastmod>2026-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/translation-guide/</loc>
-    <lastmod>2026-07-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/posts/hello-world/</loc>
-    <lastmod>2026-07-25T00:06:12+08:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/categories/llm-%E9%83%A8%E7%BD%B2/</loc>
-  </url><url>
-    <loc>http://localhost:1313/about/</loc>
+    <loc>https://seedmind.dev/about/</loc>
   </url>
 </urlset>

@@ -2,17 +2,17 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>RTX 5090 on SeedMind</title>
-    <link>http://localhost:1313/tags/rtx-5090/</link>
+    <link>https://seedmind.dev/tags/rtx-5090/</link>
     <description>Recent content in RTX 5090 on SeedMind</description>
     <generator>Hugo</generator>
     <language>zh-cn</language>
     <lastBuildDate>Sun, 26 Jul 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/rtx-5090/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://seedmind.dev/tags/rtx-5090/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>双 RTX 5090 部署 Qwen3.6-27B：vLLM 与 SGLang 对比</title>
-      <link>http://localhost:1313/posts/qwen36-27b-dual-rtx-5090-vllm-sglang/</link>
+      <link>https://seedmind.dev/posts/qwen36-27b-dual-rtx-5090-vllm-sglang/</link>
       <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/qwen36-27b-dual-rtx-5090-vllm-sglang/</guid>
+      <guid>https://seedmind.dev/posts/qwen36-27b-dual-rtx-5090-vllm-sglang/</guid>
       <description>记录使用两张 RTX 5090，通过 vLLM 和 SGLang 在本地部署 Qwen3.6-27B 的完整过程与性能对比。</description>
     </item>
   </channel>
